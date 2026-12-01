@@ -1,0 +1,119 @@
+/* ==========================================================
+   LH. theme tokens
+   Two colour palettes (lilac, sunset), each with a light and a dark mode.
+   <html data-palette="lilac|sunset" data-mode="light|dark">
+   Change colours here only; every page reads from these.
+   ========================================================== */
+
+/* Lilac sky, light (default) */
+:root,
+:root[data-palette="lilac"][data-mode="light"] {
+  --bg: #FBFAFF;
+  /* gradient panel (same as the Design Lab login screen) */
+  --side-a: #6A4BC2; --side-b: #241A52; --side-ink: #DDD5F7; --side-sun: #8FB8F5;
+  --surface: #FFFFFF;
+  --surface-2: #F4F1FC;
+  --ink: #211D36;
+  --body: #3F3A57;
+  --muted: #6E6888;
+  --line: #ECE8F6;
+  --grad: linear-gradient(120deg, #8A63C9, #9C86E6, #6F9EEB);
+  --grad-soft: linear-gradient(120deg, rgba(138,99,201,.14), rgba(156,134,230,.14), rgba(111,158,235,.18));
+  --mark: linear-gradient(120deg, rgba(138,99,201,.26), rgba(156,134,230,.26), rgba(111,158,235,.30));
+  --g1: rgba(111,158,235,.30);
+  --g2: rgba(156,134,230,.30);
+  --g3: rgba(201,188,235,.38);
+  --spark: #9C86E6;
+  --accent: #7B55C0;
+  --cta-ink: #FFFFFF;
+  --grid: transparent;
+  --shadow: 0 1px 3px rgba(33,29,54,.08);
+  --shadow-lg: 0 18px 50px -20px rgba(80,60,150,.35);
+  --todo-bg: #FFF4C2;
+  --todo-ink: #5C4A00;
+  color-scheme: light;
+}
+
+/* Lilac sky, dark: cool indigo with lilac to sky accents */
+:root[data-palette="lilac"][data-mode="dark"] {
+  --bg: #0D1020;
+  /* gradient panel (same as the Design Lab login screen) */
+  --side-a: #3B2F8A; --side-b: #10142A; --side-ink: #C9CFF0; --side-sun: #7CC4F5;
+  --surface: #151A2E;
+  --surface-2: #1B2138;
+  --ink: #EEF1FC;
+  --body: #C3C9E0;
+  --muted: #8B93B2;
+  --line: #252B45;
+  --grad: linear-gradient(120deg, #A98BFF, #8FA8FF, #7CC4F5);
+  --grad-soft: linear-gradient(120deg, rgba(169,139,255,.13), rgba(143,168,255,.11), rgba(124,196,245,.11));
+  --mark: linear-gradient(120deg, rgba(169,139,255,.30), rgba(143,168,255,.26), rgba(124,196,245,.28));
+  --g1: rgba(124,196,245,.22);
+  --g2: rgba(169,139,255,.20);
+  --g3: transparent;
+  --spark: #8FA8FF;
+  --accent: #AFC3FF;
+  --cta-ink: #0D1020;
+  --grid: rgba(255,255,255,.035);
+  --shadow: 0 1px 0 rgba(255,255,255,.04), 0 8px 30px rgba(0,0,0,.35);
+  --shadow-lg: 0 24px 60px -24px rgba(0,0,0,.7);
+  --todo-bg: #3D3410;
+  --todo-ink: #FFE58A;
+  color-scheme: dark;
+}
+
+/* Sunset, light */
+:root[data-palette="sunset"][data-mode="light"] {
+  --bg: #FBF9FD;
+  /* gradient panel (same as the Design Lab login screen) */
+  --side-a: #A63F7F; --side-b: #3A1838; --side-ink: #F6DCEA; --side-sun: #FFB48F;
+  --surface: #FFFFFF;
+  --surface-2: #F8F0F4;
+  --ink: #2B2238;
+  --body: #4A4358;
+  --muted: #7A6E8C;
+  --line: #F0E8F2;
+  --grad: linear-gradient(120deg, #9A73B5, #E58FB8, #FFB48F);
+  --grad-soft: linear-gradient(120deg, rgba(154,115,181,.14), rgba(229,143,184,.14), rgba(255,180,143,.18));
+  --mark: linear-gradient(120deg, rgba(154,115,181,.32), rgba(229,143,184,.32), rgba(255,180,143,.38));
+  --g1: rgba(229,143,184,.30);
+  --g2: rgba(255,180,143,.28);
+  --g3: rgba(180,167,214,.35);
+  --spark: #E58FB8;
+  --accent: #8E5AA8;
+  --cta-ink: #2B2238;
+  --grid: transparent;
+  --shadow: 0 1px 3px rgba(43,34,56,.08);
+  --shadow-lg: 0 18px 50px -20px rgba(150,80,120,.30);
+  --todo-bg: #FFF4C2;
+  --todo-ink: #5C4A00;
+  color-scheme: light;
+}
+
+/* Sunset, dark: midnight orchid */
+:root[data-palette="sunset"][data-mode="dark"] {
+  --bg: #110E1A;
+  /* gradient panel (same as the Design Lab login screen) */
+  --side-a: #7A2F66; --side-b: #15111F; --side-ink: #EBD7E6; --side-sun: #FFC29A;
+  --surface: #1B1727;
+  --surface-2: #221C31;
+  --ink: #F4F0FA;
+  --body: #CFC7DE;
+  --muted: #9C93B0;
+  --line: #2A2438;
+  --grad: linear-gradient(120deg, #B79CFF, #FF8FC7, #FFC29A);
+  --grad-soft: linear-gradient(120deg, rgba(183,156,255,.12), rgba(255,143,199,.10), rgba(255,194,154,.10));
+  --mark: linear-gradient(120deg, rgba(183,156,255,.30), rgba(255,143,199,.24), rgba(255,194,154,.26));
+  --g1: rgba(183,156,255,.30);
+  --g2: rgba(255,143,199,.16);
+  --g3: transparent;
+  --spark: #FF8FC7;
+  --accent: #C9B4FF;
+  --cta-ink: #110E1A;
+  --grid: rgba(255,255,255,.035);
+  --shadow: 0 1px 0 rgba(255,255,255,.04), 0 8px 30px rgba(0,0,0,.35);
+  --shadow-lg: 0 24px 60px -24px rgba(0,0,0,.7);
+  --todo-bg: #3D3410;
+  --todo-ink: #FFE58A;
+  color-scheme: dark;
+}

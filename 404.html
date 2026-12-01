@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-ZA" data-palette="lilac" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Page not found · LH.</title>
+<!-- Self-contained on purpose: GitHub Pages serves this for every missing URL,
+     so it must not reference or link to the hidden portfolio folder. -->
+<script>(function(){var d=document.documentElement,p,m,o;try{o=localStorage.getItem('lh-theme');p=localStorage.getItem('lh-palette');m=localStorage.getItem('lh-mode');if(!p&&o)p=(o==='dusk'||o==='night')?'sunset':'lilac';if(!m&&o)m=o==='night'?'dark':'light'}catch(e){}if(p!=='lilac'&&p!=='sunset')p='lilac';if(m!=='light'&&m!=='dark')m=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';d.setAttribute('data-palette',p);d.setAttribute('data-mode',m)})()</script>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+  :root, :root[data-palette="lilac"] { --bg:#FBFAFF; --ink:#211D36; --body:#3F3A57; --muted:#6E6888; --line:#ECE8F6; --surface:#FFFFFF;
+    --grad:linear-gradient(120deg,#8A63C9,#9C86E6,#6F9EEB); --m1:#8A63C9; --m2:#9C86E6; --m3:#6F9EEB; --face:#211D36; --blush:#F5A3C7;
+    --g1:rgba(111,158,235,.30); --g2:rgba(156,134,230,.30); --cta-ink:#FFFFFF; color-scheme:light; }
+  :root[data-palette="lilac"][data-mode="dark"] { --bg:#0D1020; --ink:#EEF1FC; --body:#C3C9E0; --muted:#8B93B2; --line:#252B45; --surface:#151A2E;
+    --grad:linear-gradient(120deg,#A98BFF,#8FA8FF,#7CC4F5); --m1:#A98BFF; --m2:#8FA8FF; --m3:#7CC4F5; --face:#0D1020; --blush:#F5A3C7;
+    --g1:rgba(124,196,245,.22); --g2:rgba(169,139,255,.20); --cta-ink:#0D1020; color-scheme:dark; }
+  :root[data-palette="sunset"] { --bg:#FBF9FD; --ink:#2B2238; --body:#4A4358; --muted:#7A6E8C; --line:#F0E8F2; --surface:#FFFFFF;
+    --grad:linear-gradient(120deg,#9A73B5,#E58FB8,#FFB48F); --m1:#9A73B5; --m2:#E58FB8; --m3:#FFB48F; --face:#2B2238; --blush:#FF8FB0;
+    --g1:rgba(229,143,184,.30); --g2:rgba(255,180,143,.28); --cta-ink:#2B2238; color-scheme:light; }
+  :root[data-palette="sunset"][data-mode="dark"] { --bg:#110E1A; --ink:#F4F0FA; --body:#CFC7DE; --muted:#9C93B0; --line:#2A2438; --surface:#1B1727;
+    --grad:linear-gradient(120deg,#B79CFF,#FF8FC7,#FFC29A); --m1:#B79CFF; --m2:#FF8FC7; --m3:#FFC29A; --face:#110E1A; --blush:#FF6FAE;
+    --g1:rgba(183,156,255,.30); --g2:rgba(255,143,199,.16); --cta-ink:#110E1A; color-scheme:dark; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; min-height:100%; }
+  body { min-height:100vh; display:grid; place-items:center; padding:32px 16px; text-align:center;
+    font-family:"Satoshi",system-ui,sans-serif; color:var(--body);
+    background: radial-gradient(ellipse 45% 55% at 85% 10%, var(--g1) 0, transparent 70%), radial-gradient(ellipse 40% 50% at 10% 90%, var(--g2) 0, transparent 70%), var(--bg); }
+  .logo { font-family:"UnifrakturMaguntia",serif; font-size:40px; line-height:1; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; margin:0 0 28px; }
+  svg.m { width:150px; height:150px; margin:0 auto; overflow:visible; display:block; }
+  .float { animation: float 3.4s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+  @keyframes float { 0%,100% { transform:translateY(0) rotate(-4deg); } 50% { transform:translateY(-8px) rotate(6deg); } }
+  .code { font-family:"Clash Display",sans-serif; font-weight:500; font-size:clamp(72px,14vw,120px); line-height:1; margin:8px 0 0; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1 { font-family:"Clash Display",sans-serif; font-weight:500; color:var(--ink); font-size:clamp(24px,4vw,34px); margin:12px 0 10px; }
+  p { margin:0 auto 28px; max-width:440px; line-height:1.6; }
+  button { all:unset; cursor:pointer; display:inline-block; padding:13px 24px; border-radius:999px; background:var(--grad); color:var(--cta-ink); font-weight:700; }
+  button:focus-visible { outline:2px solid var(--m2); outline-offset:3px; }
+  .logo, .code { max-width:none; }
+  .hint { font-size:14px; color:var(--muted); margin-top:24px; }
+  @media (prefers-reduced-motion:reduce){ .float { animation:none; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="logo" aria-hidden="true">LH.</p>
+  <svg class="m" viewBox="0 0 120 120" role="img" aria-label="A little star looking lost">
+    <defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--m1)"/><stop offset=".55" style="stop-color:var(--m2)"/><stop offset="1" style="stop-color:var(--m3)"/></linearGradient></defs>
+    <g class="float">
+      <path d="M60 4 L66.5 44.3 L83.3 36.7 L75.7 53.5 L116 60 L75.7 66.5 L83.3 83.3 L66.5 75.7 L60 116 L53.5 75.7 L36.7 83.3 L44.3 66.5 L4 60 L44.3 53.5 L36.7 36.7 L53.5 44.3Z" fill="url(#mg)" stroke="url(#mg)" stroke-width="5" stroke-linejoin="round"/>
+      <ellipse cx="44.3" cy="64" rx="3.4" ry="2" fill="var(--blush)" opacity=".55"/><ellipse cx="75.7" cy="64" rx="3.4" ry="2" fill="var(--blush)" opacity=".55"/>
+      <circle cx="53.8" cy="57" r="3.1" fill="var(--face)"/><circle cx="69.4" cy="57" r="3.1" fill="var(--face)"/>
+      <ellipse cx="60" cy="65.5" rx="2" ry="2.4" fill="var(--face)"/>
+    </g>
+    <text x="94" y="28" font-family="Clash Display, sans-serif" font-size="24" font-weight="600" fill="var(--muted)">?</text>
+  </svg>
+  <p class="code">404</p>
+  <h1>This page twinkled out of existence.</h1>
+  <p>The link might be missing a bit, or the page has moved.</p>
+  <button type="button" id="back">Go back</button>
+  <p class="hint" id="hint" hidden>If someone sent you this link, check it was copied in full.</p>
+</main>
+<script>
+  /* Christmas hat: 15 Nov to 6 Jan. Same rule as the portfolio's season.js; delete this block to remove it. */
+  (function(){
+    var n = new Date(), m = n.getMonth(), d = n.getDate();
+    if (!((m === 10 && d >= 15) || m === 11 || (m === 0 && d <= 6))) return;
+    var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('transform', 'translate(19.7 15.4) scale(.68)'); g.innerHTML = '<path d="M43 41 C45 20 55 1 69 1 C80 1 88 9 91 21 C84 15 78 14 73 17 C77 25 79 33 80 41 Z" fill="#D63B4F"/><rect x="39" y="37" width="45" height="11" rx="5.5" fill="#FFFFFF" stroke="#211D36" stroke-opacity=".18"/><circle cx="91" cy="23" r="6.5" fill="#FFFFFF" stroke="#211D36" stroke-opacity=".18"/>';
+    var f = document.querySelector('svg.m .float'); f.appendChild(g);
+    /* tuck the top point under the hat */
+    f.parentNode.querySelector('defs').insertAdjacentHTML('beforeend', '<clipPath id="hat-clip"><path clip-rule="evenodd" d="M-60 -60 H180 V180 H-60 Z M50 -60 H72 V45 H50 Z"/></clipPath>');
+    f.querySelector('path').setAttribute('clip-path', 'url(#hat-clip)');
+  })();
+</script>
+<script>
+  (function(){
+    var b = document.getElementById('back');
+    if (history.length > 1) { b.addEventListener('click', function(){ history.back(); }); }
+    else { b.hidden = true; document.getElementById('hint').hidden = false; }
+  })();
+</script>
+</body>
+</html>
