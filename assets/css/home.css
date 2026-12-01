@@ -17,7 +17,7 @@
    3. ampersands */
 .home .star-stop { font-size: 1em; }
 .home .amp { font-family: "UnifrakturMaguntia", serif; font-weight: 400; font-size: 1.12em; line-height: 0; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .04em; }
-.home .sec-no { font-family: "UnifrakturMaguntia", serif; font-size: 44px; line-height: .8; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block; min-width: 1.1em; }
+.home .sec-no { font-family: "UnifrakturMaguntia", serif; font-size: 44px; line-height: .8; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block; min-width: 1.1em; padding: .35em 0 .2em; margin: -.35em 0 -.2em; }
 .home .btn-row { align-items: center; gap: 22px; }
 
 /* ---------- Hero ---------- */
