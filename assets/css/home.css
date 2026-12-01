@@ -1,0 +1,221 @@
+/* ==========================================================
+   Homepage
+   The 29 Nov layout (text-only hero, editorial work grid with a reading line,
+   three disciplines, the Design Lab teaser), tidied on 30 Nov so it looks less
+   machine-made: no floating glows, no scattered sparkles, no boxed-in cards.
+   Loaded after base.css; everything is scoped to body.home.
+   ========================================================== */
+
+/* grain over a coloured panel, so it looks printed */
+.home .grainy { position: relative; isolation: isolate; }
+.home .grainy::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: var(--grain); opacity: var(--grain-op); mix-blend-mode: overlay; border-radius: inherit; }
+.home .grainy > * { position: relative; z-index: 1; }
+
+/* ---------- Fraktur, used in three places only (besides the logo) ----------
+   1. the star full stop at the end of big headings
+   2. section numbers
+   3. ampersands */
+.home .star-stop { font-size: 1em; }
+.home .amp { font-family: "UnifrakturMaguntia", serif; font-weight: 400; font-size: 1.12em; line-height: 0; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .04em; }
+.home .sec-no { font-family: "UnifrakturMaguntia", serif; font-size: 44px; line-height: .8; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block; min-width: 1.1em; }
+.home .btn-row { align-items: center; gap: 22px; }
+
+/* ---------- Hero ---------- */
+.home .hero { padding-bottom: 76px; }
+.home .hero-body { padding-top: 44px; }
+.home .meta { font-size: 15px; color: var(--muted); margin: 0 0 18px; }
+.home .meta time { font-variant-numeric: tabular-nums; color: var(--body); font-weight: 500; }
+.home h1 { max-width: 760px; }
+.home h1 .star-stop { margin-left: .03em; }
+.home .hero .btn-row { margin-bottom: 8px; }
+
+/* The sky: Leo and Capricornus (see the note in index.html).
+   Each star's size is --s, in pixels. They appear one by one, twinkle when the
+   theme changes, and turn slowly as the page scrolls (--sy). */
+.home .sky { position: absolute; z-index: 0; top: calc(var(--bar-h) + 30px); right: max(4px, calc((100% - 1180px) / 2 - 36px)); width: min(35vw, 420px); height: auto; overflow: visible; pointer-events: none; }
+.home .sky-turn { transform-origin: 738px -455px; rotate: calc(var(--sy, 0) * 8deg); }
+.home .sky-line { fill: none; stroke: var(--rule-2); stroke-width: 1; stroke-linecap: round; stroke-dasharray: 2 7; animation: sky-line 1s ease 1.3s both; }
+.home .st use { transform: scale(calc(var(--s) / 120)) translate(-60px, -60px); animation: st-in .9s var(--spring) var(--d) both; }
+.twinkle .home .st use { animation: st-twinkle .7s ease; }
+@keyframes st-in { from { opacity: 0; transform: rotate(-120deg) scale(0) translate(-60px, -60px); } }
+@keyframes st-twinkle { 40% { transform: rotate(45deg) scale(calc(var(--s) / 120 * 1.45)) translate(-60px, -60px); } 100% { transform: rotate(90deg) scale(calc(var(--s) / 120)) translate(-60px, -60px); } }
+@keyframes sky-line { from { opacity: 0; } }
+@media (max-width: 900px) { .home .sky { top: calc(var(--bar-h) + 4px); right: -6vw; width: 54vw; opacity: .38; } }
+
+/* ---------- Section heads: Fraktur number, title, a line of introduction ---------- */
+.home .v2-head { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; align-items: baseline; margin-bottom: 40px; }
+.home .v2-head h2 { margin: 0; }
+.home .v2-head p { grid-column: 2; margin: 6px 0 0; max-width: 520px; color: var(--muted); }
+@media (max-width: 600px) { .home .sec-no { font-size: 36px; } .home .v2-head { gap: 4px 12px; } }
+
+/* ---------- Selected work: editorial grid, no boxes ---------- */
+/* generous gaps: the reading line runs through them */
+.home .work { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 128px clamp(36px, 6vw, 88px); }
+.home .w { position: relative; z-index: 1; display: block; text-decoration: none; color: inherit; }
+.home .w-feature { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 88px; align-items: center; }
+/* below this width there's no page margin to spare, so make a lane for the line */
+@media (min-width: 861px) and (max-width: 1300px) { .home .work { padding-left: 44px; } }
+.home .w-7 { grid-column: span 7; }
+.home .w-5 { grid-column: span 5; }
+.home .w.drop { margin-top: 72px; }
+.home .w-media { position: relative; overflow: hidden; border-radius: 10px; background: var(--surface-2); }
+.home .w-7 .w-media { aspect-ratio: 16 / 10; }
+.home .w-5 .w-media { aspect-ratio: 8 / 7; }
+.home .w-media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.home .w:hover .w-media > img { transform: scale(1.03); }
+.home .w-body { padding-top: 18px; text-wrap: pretty; }
+.home .w-feature .w-body { padding-top: 0; }
+.home .w-meta { display: flex; gap: 12px; align-items: baseline; font-size: 13.5px; color: var(--muted); margin-bottom: 8px; }
+.home .w-meta .idx { position: relative; font-family: "Clash Display", sans-serif; font-weight: 500; color: var(--ink); transition: color .3s; }
+/* hover: the same highlighter as the words in the hero, in light and dark mode */
+.home .w h3 { display: inline; font-size: 25px; line-height: 1.4; padding: 0 .12em; margin-left: -.12em; border-radius: .18em;
+  background: var(--mark) no-repeat left top / 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  transition: background-size .45s cubic-bezier(.2,.8,.2,1); }
+.home .w:hover h3, .home .w:focus-visible h3 { background-size: 100% 100%; }
+.home .w-feature h3 { font-size: clamp(28px, 3vw, 38px); }
+.home .w .result { text-wrap: pretty; margin: 12px 0 0; color: var(--body); max-width: 520px; }
+.home .w .more { display: inline-flex; gap: 6px; margin-top: 16px; padding-bottom: 3px; font-weight: 700; color: var(--ink); font-size: 15px; background: var(--grad) no-repeat left bottom / 100% 1.5px; }
+.home .w:focus-visible { outline: none; }
+.home .w:focus-visible .w-media { outline: 2px solid var(--spark); outline-offset: 4px; }
+
+/* 01 The flooring project: three reels, fanned */
+.home .w-feature .w-media { aspect-ratio: 16 / 11; }
+.home .feat-reels { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.home .feat-reels img { width: 24%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 12px; border: 4px solid var(--ink); box-shadow: 0 18px 30px -18px rgba(20, 14, 50, .5); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.home .feat-reels img:nth-child(1) { transform: rotate(-5deg) translate(12%, 5%); }
+.home .feat-reels img:nth-child(2) { width: 28%; z-index: 1; }
+.home .feat-reels img:nth-child(3) { transform: rotate(5deg) translate(-12%, 5%); }
+.home .w:hover .feat-reels img:nth-child(1) { transform: rotate(-8deg) translate(6%, 3%); }
+.home .w:hover .feat-reels img:nth-child(3) { transform: rotate(8deg) translate(-6%, 3%); }
+:root[data-mode="dark"] .home .feat-reels img { border-color: #2E2B40; }
+
+/* The three pictures that move with the scroll. site.js writes --e onto each one:
+   0 as it arrives at the bottom of the screen, 1 when it reaches the middle. */
+
+/* 02 "Untangling": four screens start in a heap and sort themselves into a grid.
+   --m is how messy things are: 1 at the start, 0 when sorted. */
+.home .pile { --m: calc(1 - clamp(0, calc((var(--e) - .25) / .75), 1)); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(10px, 1.5vw, 18px); align-content: center; padding: 0 6%; }
+.home .w-media > .sheet { position: static; width: 100%; height: auto; aspect-ratio: 15 / 8; object-fit: cover; object-position: top left; border: 1px solid var(--rule-2); border-radius: 5px; background: var(--surface); box-shadow: 0 10px 22px -14px rgba(20, 14, 50, .5); transition: none; transform: translate(calc(var(--m) * var(--dx)), calc(var(--m) * var(--dy))) rotate(calc(var(--m) * var(--dr))); }
+.home .w:hover .w-media > .sheet { transform: translate(calc(var(--m) * var(--dx)), calc(var(--m) * var(--dy))) rotate(calc(var(--m) * var(--dr))); }
+.home .s1 { --dx: 46%; --dy: 40%; --dr: -11deg; z-index: 2; }
+.home .s2 { --dx: -42%; --dy: 64%; --dr: 8deg; z-index: 1; }
+.home .s3 { --dx: 58%; --dy: -50%; --dr: 15deg; z-index: 3; }
+.home .s4 { --dx: -54%; --dy: -36%; --dr: -6deg; z-index: 4; }
+
+/* 03 The follower count runs up with the scroll (home.js writes the digits) */
+.home .count { display: grid; place-content: center; padding: 24px; text-align: center; color: var(--side-ink); background: linear-gradient(160deg, var(--side-a), var(--side-b)); }
+.home .count::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--grain); opacity: var(--grain-op); mix-blend-mode: overlay; }
+.home .count > div { position: relative; z-index: 1; }
+.home .count-n { display: block; font-family: "Clash Display", sans-serif; font-weight: 600; font-size: clamp(64px, 9.4vw, 132px); line-height: .9; letter-spacing: -.03em; background: linear-gradient(120deg, #fff, var(--side-sun)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.home .count-n i { display: inline-block; width: .62em; font-style: normal; text-align: center; } /* every digit the same width, so the number doesn't jitter */
+.home .count span { display: block; margin-top: 14px; font-size: 15px; color: var(--side-ink); }
+
+/* 04 The audit: five findings are pinned to the wireframe one at a time.
+   home.js runs --p1 to --p5 from 0 to 1 in turn; --k is "this finding's" share. */
+[data-steps] { --p1: 1; --p2: 1; --p3: 1; --p4: 1; --p5: 1; }
+.home .w-5 .audit { aspect-ratio: auto; display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: clamp(14px, 2vw, 24px); align-items: center; padding: clamp(16px, 2.2vw, 26px); }
+.home .f1, .home .finds li:nth-child(1) { --k: var(--p1); }
+.home .f2, .home .finds li:nth-child(2) { --k: var(--p2); }
+.home .f3, .home .finds li:nth-child(3) { --k: var(--p3); }
+.home .f4, .home .finds li:nth-child(4) { --k: var(--p4); }
+.home .f5, .home .finds li:nth-child(5) { --k: var(--p5); }
+.home .mini { gap: 8px; padding: 9px; border: 1px solid var(--rule-2); border-radius: 6px; font-size: 9.5px; line-height: 1.3; }
+.home .mini .wf-block { border-radius: 5px; outline: 2px solid color-mix(in srgb, var(--spark) calc(var(--k) * 100%), transparent); outline-offset: 2px; }
+.home .mini .wf-logo { width: 26px; height: 12px; }
+.home .mini .wf-links { gap: 5px; }
+.home .mini .wf-links i { width: 20px; height: 6px; }
+.home .mini .wf-hero { aspect-ratio: 16 / 7; gap: 5px; padding: 10px; }
+.home .mini .wf-hero .wf-line { height: 7px; }
+.home .mini .wf-hero .wf-line.a { width: 70%; }
+.home .mini .wf-hero .wf-line.b { width: 48%; }
+.home .mini .wf-missing { margin-top: 2px; padding: 2px 7px; font-size: 7.5px; }
+.home .mini .wf-ghost, .home .mini .wf-text, .home .mini .wf-contact { padding: 8px; font-size: 9.5px; }
+.home .mini .wf-line { height: 5px; }
+.home .mini .wf-line + .wf-line { margin-top: 5px; }
+.home .mini .wf-grid { gap: 5px; }
+.home .mini .wf-grid i { aspect-ratio: 4 / 3; border-radius: 4px; }
+.home .mini .wf-btn { padding: 3px 6px; border-radius: 4px; font-size: 8px; }
+.home .mini .wf-pin { top: -9px; right: -9px; width: 20px; height: 20px; font-size: 11px; color: var(--bg); background: var(--ink); box-shadow: 0 0 0 3px var(--surface-2); opacity: var(--k); transform: translateY(calc((1 - var(--k)) * -16px)) scale(var(--k)); }
+.home .mini .wf-hero .wf-pin { top: 7px; left: 7px; right: auto; box-shadow: none; }
+.home .finds { counter-reset: f; display: grid; gap: clamp(8px, 1vw, 12px); margin: 0; padding: 0; list-style: none; }
+.home .finds li { counter-increment: f; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 9px; align-items: start; font-size: clamp(12.5px, 1vw, 14px); line-height: 1.3; font-weight: 500; color: var(--ink); opacity: calc(.26 + .74 * var(--k)); transform: translateX(calc((1 - var(--k)) * 10px)); }
+.home .finds li::before { content: counter(f); display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-size: 11px; font-weight: 700; color: var(--bg); background: var(--ink); }
+
+/* Reading line: drawn by home.js. It only travels through the open space between
+   projects, and lights the dot beside each project's number as it gets there. */
+.home .read-path { position: absolute; left: 0; top: 0; z-index: 0; overflow: visible; pointer-events: none; }
+.home .rp-track, .home .rp-line { fill: none; stroke-linecap: round; }
+.home .rp-track { stroke: var(--rule-2); stroke-width: 1.5; stroke-dasharray: 2 8; }
+.home .rp-line { stroke-width: 3; transition: stroke-dashoffset .12s linear; }
+.home { --rp1: #8A63C9; --rp2: #9C86E6; --rp3: #6F9EEB; }
+:root[data-palette="lilac"][data-mode="dark"] .home { --rp1: #A98BFF; --rp2: #8FA8FF; --rp3: #7CC4F5; }
+:root[data-palette="sunset"] .home { --rp1: #9A73B5; --rp2: #E58FB8; --rp3: #FFB48F; }
+:root[data-palette="sunset"][data-mode="dark"] .home { --rp1: #B79CFF; --rp2: #FF8FC7; --rp3: #FFC29A; }
+.home .w-meta .idx::before { content: ""; position: absolute; left: calc(-41px + var(--dot-x, 0px)); top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--rule-2); transition: background .3s, box-shadow .3s, transform .3s; }
+.home .w.reached .w-meta .idx::before { background: var(--grad); box-shadow: 0 0 0 4px color-mix(in srgb, var(--spark) 22%, transparent); transform: scale(1.15); }
+.home .w.reached .w-meta .idx { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (max-width: 860px) { .home .w-meta .idx::before { display: none; } }
+
+@media (max-width: 860px) {
+  .home .work { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .home .w-feature { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .home .w-7, .home .w-5 { grid-column: auto; }
+  .home .w.drop { margin-top: 0; }
+  .home .w-5 .w-media { aspect-ratio: 16 / 10; }
+  .home .w-5 .audit { aspect-ratio: auto; }
+  .home .w h3 { font-size: 23px; }
+}
+@media (max-width: 420px) { .home .w-5 .audit { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- What I do ---------- */
+.home .disciplines { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home .disciplines article { padding: 4px 32px 8px; border-left: 1px solid var(--rule); }
+.home .disciplines article:first-child { padding-left: 0; border-left: 0; }
+.home .disciplines h3 { font-size: 24px; margin-bottom: 12px; }
+.home .disciplines p { margin: 0 0 14px; }
+.home .tools { font-size: 14px; color: var(--muted); }
+@media (max-width: 900px) {
+  .home .disciplines { grid-template-columns: 1fr; gap: 28px; }
+  .home .disciplines article { padding: 24px 0 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .home .disciplines article:first-child { padding-top: 0; border-top: 0; }
+}
+.home #services .v2-head p { max-width: none; }
+
+/* The four steps: one line joining four stars, set straight onto the page (no card) */
+.home .process { margin-top: 68px; padding-top: 30px; border-top: 1px solid var(--rule); }
+.home .process > p { max-width: 30em; margin: 0 0 34px; font-family: "Clash Display", sans-serif; font-weight: 500; font-size: clamp(20px, 2vw, 25px); line-height: 1.25; color: var(--ink); }
+.home .process ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.home .process li { position: relative; padding: 38px 28px 0 0; }
+.home .process li::before { content: ""; position: absolute; z-index: 1; left: 0; top: 0; width: 22px; height: 22px; background: var(--grad);
+  -webkit-mask: var(--burst) center / contain no-repeat; mask: var(--burst) center / contain no-repeat; }
+.home .process li::after { content: ""; position: absolute; left: 32px; right: 10px; top: 10px; height: 1.5px; background: var(--grad); opacity: .55; }
+.home .process li:last-child::after { display: none; }
+.home .process li b { display: block; font-family: "Clash Display", sans-serif; font-weight: 500; font-size: 20px; color: var(--ink); margin-bottom: 4px; }
+.home .process li span { display: block; max-width: 220px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+@media (max-width: 700px) {
+  .home .process { margin-top: 48px; }
+  .home .process ol { grid-template-columns: 1fr; gap: 22px; }
+  .home .process li { padding: 0 0 0 38px; }
+  .home .process li::after { left: 10px; right: auto; top: 30px; width: 1.5px; height: calc(100% - 14px); }
+  .home .process li span { max-width: none; }
+}
+
+/* ---------- Lab teaser: a picture of Groundwork (drawn in base.css) ----------
+   Here it follows the scroll instead of playing once: --g runs from 0 to 1 as it arrives. */
+.home .shot { --g: clamp(0, calc((var(--e) - .25) / .75), 1); }
+.home .shot-chart i { animation: none; transform: scaleY(var(--g)); }
+.home .shot-track i { animation: none; transform: scaleX(var(--g)); }
+.home .shot-card { animation: none; opacity: clamp(0, calc(var(--g) * 3), 1); translate: 0 calc((1 - var(--g)) * 2em); }
+.home .lab { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+@media (max-width: 900px) { .home .lab { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
+.home .lab .v2-head { margin-bottom: 18px; }
+.home #lab { padding-bottom: 150px; } /* room for Twinkle to peek over the footer */
+
+/* ---------- Twinkle peeking over the top edge of the footer ----------
+   A window sitting on the footer's edge; the star is cut off by it, so it looks like it's peeking over. */
+.home .site-footer { overflow: visible; }
+.home .peek { position: absolute; bottom: 100%; right: max(24px, calc((100% - 1180px) / 2 + 90px)); display: block; width: 110px; height: 78px; overflow: hidden; }
+.home .peek svg { width: 110px; height: 110px; transform: translateY(10px); transition: transform .45s cubic-bezier(.2,1.6,.4,1); }
+.home .peek:hover svg, .home .peek:focus-visible svg { transform: translateY(0) rotate(6deg); }
+.home .peek:focus-visible { outline: 2px solid var(--spark); outline-offset: 2px; border-radius: 8px; }
+@media (max-width: 600px) { .home .peek { right: 20px; width: 84px; height: 60px; } .home .peek svg { width: 84px; height: 84px; transform: translateY(8px); } }

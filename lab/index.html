@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en-ZA" data-palette="lilac" data-mode="light" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Design Lab · Leah Hendricks</title>
+<meta name="description" content="Ten design principles, one made-up SaaS product. Scroll through Groundwork, where every page is built around one UX principle.">
+<script>(function(){var d=document.documentElement,p,m,o;try{o=localStorage.getItem('lh-theme');p=localStorage.getItem('lh-palette');m=localStorage.getItem('lh-mode');if(!p&&o)p=(o==='dusk'||o==='night')?'sunset':'lilac';if(!m&&o)m=o==='night'?'dark':'light'}catch(e){}if(p!=='lilac'&&p!=='sunset')p='lilac';if(m!=='light'&&m!=='dark')m=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';d.setAttribute('data-palette',p);d.setAttribute('data-mode',m)})()</script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=4">
+<link rel="stylesheet" href="../assets/css/base.css?v=4">
+<link rel="stylesheet" href="lab.css?v=4">
+</head>
+<body class="lab-body" data-totop>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><filter id="deuter" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0 0.280085 0.672501 0.047413 0 0 -0.011820 0.042940 0.968881 0 0 0 0 0 1 0"/></filter></defs>
+  <symbol id="down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="spark" viewBox="0 0 120 120"><path fill="currentColor" stroke="currentColor" stroke-width="5" stroke-linejoin="round" d="M60 4 L66.5 44.3 L83.3 36.7 L75.7 53.5 L116 60 L75.7 66.5 L83.3 83.3 L66.5 75.7 L60 116 L53.5 75.7 L36.7 83.3 L44.3 66.5 L4 60 L44.3 53.5 L36.7 36.7 L53.5 44.3Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="g-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="g-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="g-alert" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M12 6v8M12 18.5v.01"/></symbol>
+  <symbol id="g-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+  <symbol id="g-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="g-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></g></symbol>
+  <symbol id="g-folder" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="g-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></g></symbol>
+  <symbol id="g-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></g></symbol>
+  <symbol id="g-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></g></symbol>
+  <symbol id="g-truck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></g></symbol>
+  <symbol id="g-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></g></symbol>
+  <symbol id="g-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol>
+  <symbol id="g-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></g></symbol>
+  <symbol id="g-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+  <symbol id="g-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4" stroke-linecap="round"/></g></symbol>
+  <symbol id="g-a11y" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5 9 21M12 14.5l3 6.5"/></g></symbol>
+  <symbol id="g-more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></g></symbol>
+  <symbol id="g-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></g></symbol>
+  <symbol id="g-edit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></g></symbol>
+  <symbol id="g-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></g></symbol>
+  <symbol id="g-archive" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 5h18v4H3zM5 9v10h14V9M10 13h4"/></g></symbol>
+  <symbol id="g-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></g></symbol>
+  <symbol id="g-hammer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 4l6 6-3 3-6-6zM11 7 3 15l3 3 8-8"/></g></symbol>
+  <symbol id="g-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></g></symbol>
+  <symbol id="g-flag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></g></symbol>
+  <symbol id="g-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g></symbol>
+  <symbol id="g-google" viewBox="0 0 24 24"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1A10 10 0 0 0 2 12c0 1.6.4 3.1 1.1 4.6z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z"/></symbol>
+  <symbol id="g-ms" viewBox="0 0 24 24"><path fill="#F25022" d="M3 3h8.5v8.5H3z"/><path fill="#7FBA00" d="M12.5 3H21v8.5h-8.5z"/><path fill="#00A4EF" d="M3 12.5h8.5V21H3z"/><path fill="#FFB900" d="M12.5 12.5H21V21h-8.5z"/></symbol>
+</svg>
+
+<!-- ============ Top bar and opening ============ -->
+<header class="hero site-header lab-hero">
+  <div class="wrap">
+    <nav class="top" aria-label="Main">
+      <a class="logo" href="../index.html" aria-label="Leah Hendricks, home">LH.</a>
+      <span class="where" id="where" aria-hidden="true"></span>
+      <ul class="links">
+        <li class="nav-page"><a href="../index.html#work">Work</a></li>
+        <li class="nav-page"><a href="index.html" aria-current="page">Lab</a></li>
+        <li class="nav-page"><a href="../about.html">About</a></li>
+        <li class="nav-page"><a href="../cv.pdf" target="_blank" rel="noopener">CV</a></li>
+        <li>
+          <div class="toggle" role="group" aria-label="Colour theme">
+            <button type="button" data-palette-set="lilac" aria-pressed="true" title="Lilac sky colours"><span class="swatch" aria-hidden="true"></span><span class="sr-only">Lilac sky colours</span></button>
+            <button type="button" data-palette-set="sunset" aria-pressed="false" title="Sunset colours"><span class="swatch" aria-hidden="true"></span><span class="sr-only">Sunset colours</span></button>
+            <span class="toggle-sep" aria-hidden="true"></span>
+            <button type="button" class="mode-btn" aria-pressed="false" title="Dark mode"><svg class="i-moon" aria-hidden="true"><use href="#moon"/></svg><svg class="i-sun" aria-hidden="true"><use href="#sun"/></svg><span class="sr-only">Dark mode</span></button>
+          </div>
+        </li>
+        <li class="cta-li"><a class="cta" href="#labCta">Get in touch</a></li>
+        <li><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu"><svg aria-hidden="true"><use href="#menu"/></svg><span class="sr-only">Menu</span></button></li>
+      </ul>
+      <div class="mobile-menu" id="mobile-menu">
+        <a href="../index.html#work">Work</a>
+        <a href="index.html">Lab</a>
+        <a href="../about.html">About</a>
+        <a href="../cv.pdf" target="_blank" rel="noopener">CV</a>
+        <a href="#labCta">Get in touch</a>
+      </div>
+    </nav>
+
+    <div class="hero-body lab-open">
+      <div class="lab-open-text">
+        <p class="eyebrow">Design Lab</p>
+        <h1 class="catch"><span class="catch-1">An AI can make a site <em>look</em> good, </span><span class="catch-2">but it takes a human to make it <mark>feel</mark> good<span class="star-stop">.</span></span></h1>
+        <p class="lead">Meet Groundwork, a project management tool for building contractors that I invented to show how I think about design. Scroll down to tour it. Every page is built around one principle and explains it as you go.</p>
+        <a class="btn btn-primary" href="#act-see">Start the tour <svg class="i-down" aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+      <figure class="shot" role="img" aria-label="The Groundwork dashboard: live projects, open snags, reports due, recently viewed work and a draft report to pick up.">
+        <div class="shot-in">
+          <div class="shot-win">
+            <div class="shot-side"><span class="shot-logo"><i></i>Groundwork</span><span class="shot-it cur">Dashboard</span><span class="shot-it">Projects</span><span class="shot-it">Reports</span><span class="shot-it">Schedule</span><span class="shot-it">People</span><span class="shot-it">Subcontractors</span></div>
+            <div class="shot-main">
+              <div class="shot-top"><b>Dashboard</b><span class="shot-search">Search projects, snags and reports</span><span class="shot-av">AK</span></div>
+              <div class="shot-body">
+                <div class="shot-kpis"><div><span>Live projects</span><b>18</b><small>Across 7 sectors</small></div><div><span>Open snags</span><b>12</b><small>5 due this week</small></div><div><span>Reports due</span><b>3</b><small>Next one on Friday</small></div></div>
+                <div class="shot-row">
+                  <div class="shot-chart"><i style="--h:35%;--i:0"></i><i style="--h:55%;--i:1"></i><i style="--h:45%;--i:2"></i><i style="--h:70%;--i:3"></i><i style="--h:50%;--i:4"></i><i style="--h:78%;--i:5"></i><i style="--h:64%;--i:6"></i><i style="--h:92%;--i:7"></i></div>
+                  <div class="shot-list"><b>Recently viewed</b><span><i></i><span>Riverside Clinic fit-out<small>Project · 10 minutes ago</small></span></span><span><i></i><span>Snag #214: cracked tile<small>Snag · 1 hour ago</small></span></span><span><i></i><span>Oakfield House, October report<small>Report · yesterday</small></span></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="shot-card"><small>Pick up where you left off</small><b>Draft: weekly progress report</b><span class="shot-track"><i></i></span><small>70% complete</small></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="lab-main">
+  <!-- ============ The route: ten stops in four parts ============ -->
+  <section class="route" aria-labelledby="route-h" data-e>
+    <h2 class="reveal" id="route-h">Ten design principles, one made-up product<span class="star-stop">.</span></h2>
+    <ol class="route-acts reveal">
+      <li><a href="#act-see"><small>Part 1</small>See</a><ol><li><a href="#hierarchy"><small>01</small>Visual hierarchy</a></li><li><a href="#proximity"><small>02</small>Proximity and similarity</a></li></ol></li>
+      <li><a href="#act-think"><small>Part 2</small>Think</a><ol><li><a href="#hicks"><small>03</small>Hick’s law</a></li><li><a href="#jakob"><small>04</small>Jakob’s law</a></li><li><a href="#disclosure"><small>05</small>Progressive disclosure</a></li><li><a href="#recognition"><small>06</small>Recognition over recall</a></li></ol></li>
+      <li><a href="#act-do"><small>Part 3</small>Do</a><ol><li><a href="#feedback"><small>07</small>Feedback and system status</a></li><li><a href="#prevent"><small>08</small>Error prevention and recovery</a></li></ol></li>
+      <li><a href="#act-feel"><small>Part 4</small>Feel</a><ol><li><a href="#a11y"><small>09</small>Accessible by design</a></li><li><a href="#peak"><small>10</small>The peak-end rule</a></li></ol></li>
+    </ol>
+  </section>
+
+  <!-- Part 1: "See" acts out its own name as it scrolls to the middle of the screen -->
+  <section class="act act--see" id="act-see" data-e data-chapter="Part 1 · See">
+    <div class="act-in">
+      <p class="act-step">Part 1 of 4</p>
+      <h2 class="act-word" data-split>See<span class="star-stop">.</span></h2>
+      <p class="act-line">Two principles about where the eye goes before anyone reads a word.</p>
+    </div>
+  </section>
+  <section class="lab-step" id="hierarchy" data-i="0" aria-labelledby="h-hierarchy" data-chapter="01 · Visual hierarchy">
+    <div class="lab-step-head" data-e>
+      <div>
+        <p class="eyebrow reveal"><span class="act-tag">See</span>Principle 01 of 10</p>
+        <h2 class="reveal" id="h-hierarchy">Visual hierarchy</h2>
+      </div>
+    </div>
+    <div class="browser-lg" data-e>
+      <div class="bar"><span class="url"><svg aria-hidden="true"><use href="#g-lock"/></svg><span>groundwork.app</span></span></div>
+      <div class="screen">
+      <div class="step" id="s-hierarchy">
+      <header class="gw-nav"><div class="gw-logo"><span class="gw-mark"></span><span>Groundwork</span></div>
+        <nav class="gw-links" aria-label="Groundwork"><span class="cur">Product</span><span class="">Features</span><span class="">Pricing</span><span class="">Customers</span><span class="keep">Log in</span><button type="button" class="gw-btn sm" data-toast="This is a demo, so there’s nothing to sign up for.">Start free trial</button></nav></header>
+      <div class="gw-section hero-gw">
+        <div>
+          <span class="gw-eyebrow">Project management for contractors</span>
+          <h2 class="gw-h1">You read this first.</h2>
+          <p class="gw-lead">Then this line, then the button. That order isn’t luck. It’s visual hierarchy: size, weight, contrast and space deciding where your eyes go, so the most important message lands before anything else.</p>
+          <div class="actions"><button type="button" class="gw-btn lg" data-toast="It’s a demo, so there’s no trial. But you found the button straight away.">Start free trial</button><button type="button" class="gw-textlink" data-toast="No video here, but notice how this link stayed quieter than the button.">Watch a 2-minute tour <svg aria-hidden="true"><use href="#g-arrow"/></svg></button></div>
+        </div>
+        <div class="preview" aria-hidden="true"><div class="win"><div class="win-top"></div><div class="win-body"><div class="win-side"><i></i><i></i><i></i><i></i><i></i></div><div class="win-main"><div class="kp">Live projects<b>18</b></div><div class="kp">On track<b>11</b></div><div class="kp">Open snags<b>12</b></div><div class="chart"><i style="height:35%"></i><i style="height:55%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:50%"></i><i style="height:78%"></i><i style="height:64%"></i><i style="height:92%"></i></div></div></div></div></div>
+      </div>
+      <div class="logos"><small>Trusted by site teams at</small><span>Brightmoor Construction</span><span>Fernlea Projects</span><span>Oakhurst M&amp;E</span><span>Larchfield Civils</span></div>
+      </div>
+      </div>
+    </div>
+    <div class="lab-notes" data-e><p class="notes-title reveal">What to notice</p><div class="notes"><div class="note reveal" data-n="1"><b>One idea per level</b>The headline is the biggest thing on the page, and it says one thing.</div><div class="note reveal" data-n="2"><b>One loud button</b>“Start free trial” is the only filled button. The tour link is quieter, so the main action is obvious.</div><div class="note reveal" data-n="3"><b>Space is a signal</b>Generous spacing gives the important parts room and shows where one idea ends.</div></div></div>
+    <p class="next-stop"><a href="#proximity"><small>Next stop</small>02 Proximity and similarity <span class="arrow" aria-hidden="true">↓</span></a></p>
+  </section>
+  <section class="lab-step" id="proximity" data-i="1" aria-labelledby="h-proximity" data-chapter="02 · Proximity and similarity">
+    <div class="lab-step-head" data-e>
+      <div>
+        <p class="eyebrow reveal"><span class="act-tag">See</span>Principle 02 of 10</p>
+        <h2 class="reveal" id="h-proximity">Proximity and similarity</h2>
+      </div>
+    </div>
+    <div class="browser-lg" data-e>
+      <div class="bar"><span class="url"><svg aria-hidden="true"><use href="#g-lock"/></svg><span>groundwork.app/features</span></span></div>
+      <div class="screen">
+      <div class="step" id="s-proximity">
+      <header class="gw-nav"><div class="gw-logo"><span class="gw-mark"></span><span>Groundwork</span></div>
+        <nav class="gw-links" aria-label="Groundwork"><span class="">Product</span><span class="cur">Features</span><span class="">Pricing</span><span class="">Customers</span><span class="keep">Log in</span><button type="button" class="gw-btn sm" data-toast="This is a demo, so there’s nothing to sign up for.">Start free trial</button></nav></header>
+      <div class="gw-section gw-center">
+        <span class="gw-eyebrow">Features</span>
+        <h2 class="gw-h2">Things that sit together, belong together.</h2>
+        <p class="gw-lead">There are nine features here, but you can see three groups before you read a single label. The space between them does the work. That’s the Gestalt principle of proximity, with a little help from similarity: everything in a group shares an icon colour.</p>
+        <div class="groups">
+          <div class="group plan"><h3><span class="dot"><svg aria-hidden="true"><use href="#g-layers"/></svg></span>Plan</h3><div class="feat"><span class="ic"><svg aria-hidden="true"><use href="#g-cal"/></svg></span><span><b>Programme builder</b><span>Drag-and-drop programmes that update when dates slip.</span></span></div><div class="feat"><span class="ic"><svg aria-hidden="true"><use href="#g-file"/></svg></span><span><b>Tender tracker</b><span>Every bid, deadline and decision in one place.</span></span></div><div class="feat"><span class="ic"><svg aria-hidden="true"><use href="#g-users"/></svg></span><span><b>Resource planner</b><span>See who’s free next week before you promise a start date.</span></span></div></div>
+          <div class="group build"><h3><span class="dot"><svg aria-hidden="true"><use href="#g-hammer"/></svg></span>Build</h3><div class="feat"><span class="ic"><svg aria-hidden="true"><use href="#g-edit"/></svg></span><span><b>Site diary</b><span>Daily logs with weather, labour and photos.</span></span></div><div class="feat"><span class="ic"><svg aria-hidden="true"><use href="#g-alert"/></svg></span><span><b>Snag lists</b><span>Raise, assign and close snags from your phone.</span></span></div><div class="feat"><span class="ic"><svg aria-hidden="true"><use href="#g-eye"/></svg></span><span><b>Photo progress</b><span>Before and after shots, sorted by room and date.</span></span></div></div>
+          <div class="group hand"><h3><span class="dot"><svg aria-hidden="true"><use href="#g-key"/></svg></span>Hand over</h3><div class="feat"><span class="ic"><svg aria-hidden="true"><use href="#g-folder"/></svg></span><span><b>O&amp;M packs</b><span>Build the handover pack as you go, not at the end.</span></span></div><div class="feat"><span class="ic"><svg aria-hidden="true"><use href="#g-check"/></svg></span><span><b>Client sign-off</b><span>Digital sign-off with a clear audit trail.</span></span></div><div class="feat"><span class="ic"><svg aria-hidden="true"><use href="#g-shield"/></svg></span><span><b>Warranty log</b><span>Track defects and call-backs after handover.</span></span></div></div>
+        </div>
+      </div>
+      </div>
+      </div>
+    </div>
+    <div class="lab-notes" data-e><p class="notes-title reveal">What to notice</p><div class="notes"><div class="note reveal" data-n="1"><b>More space between groups than within them</b>That difference is what makes the groups readable at a glance.</div><div class="note reveal" data-n="2"><b>Shared colour, shared meaning</b>Each family has its own icon colour, so similar things look similar.</div><div class="note reveal" data-n="3"><b>Labels confirm, they don’t explain</b>The group names confirm what your eyes have already worked out.</div></div></div>
+    <p class="next-stop"><a href="#act-think"><small>Next</small>Part 2: Think <span class="arrow" aria-hidden="true">↓</span></a></p>
+  </section>
+
+  <!-- Part 2: "Think" acts out its own name as it scrolls to the middle of the screen -->
+  <section class="act act--think" id="act-think" data-e data-chapter="Part 2 · Think">
+    <div class="act-in">
+      <p class="act-step">Part 2 of 4</p>
+      <h2 class="act-word" data-split>Think<span class="star-stop">.</span></h2>
+      <p class="act-line">Four principles about how much a page asks people to work out or remember.</p>
+    </div>
+  </section>
+  <section class="lab-step" id="hicks" data-i="2" aria-labelledby="h-hicks" data-chapter="03 · Hick’s law">
+    <div class="lab-step-head" data-e>
+      <div>
+        <p class="eyebrow reveal"><span class="act-tag">Think</span>Principle 03 of 10</p>
+        <h2 class="reveal" id="h-hicks">Hick’s law</h2>
+      </div>
+    </div>
+    <div class="browser-lg" data-e>
+      <div class="bar"><span class="url"><svg aria-hidden="true"><use href="#g-lock"/></svg><span>groundwork.app/pricing</span></span></div>
+      <div class="screen">
+      <div class="step" id="s-hicks">
+      <header class="gw-nav"><div class="gw-logo"><span class="gw-mark"></span><span>Groundwork</span></div>
+        <nav class="gw-links" aria-label="Groundwork"><span class="">Product</span><span class="">Features</span><span class="cur">Pricing</span><span class="">Customers</span><span class="keep">Log in</span><button type="button" class="gw-btn sm" data-toast="This is a demo, so there’s nothing to sign up for.">Start free trial</button></nav></header>
+      <div class="gw-section gw-center">
+        <span class="gw-eyebrow">Pricing</span>
+        <h2 class="gw-h2">Three plans. One obvious choice.</h2>
+        <p class="gw-lead">Every extra option adds a little more time to a decision. That’s Hick’s law. So this page offers three plans, highlights the one most teams pick, and keeps the fine print folded away until you ask for it.</p>
+        <div class="billing" role="group" aria-label="Billing period"><button type="button" data-bill="m" aria-pressed="true">Monthly</button><button type="button" data-bill="y" aria-pressed="false">Yearly <em>save 20%</em></button></div>
+        <div class="plans">
+          <div class="planc "><h3>Starter</h3><p class="for">For small firms getting organised</p><span class="price" data-m="29">£29<small> /month</small></span><ul><li><svg aria-hidden="true"><use href="#g-check"/></svg>Up to 3 live projects</li><li><svg aria-hidden="true"><use href="#g-check"/></svg>5 team members</li><li><svg aria-hidden="true"><use href="#g-check"/></svg>Site diary and snag lists</li><li><svg aria-hidden="true"><use href="#g-check"/></svg>Email support</li></ul><button type="button" class="gw-btn ghost" data-toast="Nice choice. In a real product this would start a trial on the Starter plan.">Start free trial</button></div>
+          <div class="planc pop"><span class="flag">Most popular</span><h3>Team</h3><p class="for">For growing contractors</p><span class="price" data-m="79">£79<small> /month</small></span><ul><li><svg aria-hidden="true"><use href="#g-check"/></svg>Unlimited projects</li><li><svg aria-hidden="true"><use href="#g-check"/></svg>15 team members</li><li><svg aria-hidden="true"><use href="#g-check"/></svg>Client sign-off and O&amp;M packs</li><li><svg aria-hidden="true"><use href="#g-check"/></svg>Priority support</li></ul><button type="button" class="gw-btn" data-toast="Nice choice. In a real product this would start a trial on the Team plan.">Start free trial</button></div>
+          <div class="planc "><h3>Business</h3><p class="for">For multi-site teams</p><span class="price">Let’s talk</span><ul><li><svg aria-hidden="true"><use href="#g-check"/></svg>Unlimited everything</li><li><svg aria-hidden="true"><use href="#g-check"/></svg>Single sign-on</li><li><svg aria-hidden="true"><use href="#g-check"/></svg>API access</li><li><svg aria-hidden="true"><use href="#g-check"/></svg>A dedicated account manager</li></ul><button type="button" class="gw-btn ghost" data-toast="Nice choice. In a real product this would start a trial on the Business plan.">Book a call</button></div>
+        </div>
+        <div class="faq">
+          <details><summary>Why only three plans?</summary><p>Because most teams fall into one of three sizes, and more options would only slow the decision down. If you need something different, the Business plan is built around you.</p></details>
+          <details><summary>Can I change plans later?</summary><p>Yes, at any time. You only pay the difference.</p></details>
+          <details><summary>Is there a free trial?</summary><p>Yes, 14 days on any plan, and no card needed.</p></details>
+        </div>
+      </div>
+      </div>
+      </div>
+    </div>
+    <div class="lab-notes" data-e><p class="notes-title reveal">What to notice</p><div class="notes"><div class="note reveal" data-n="1"><b>Three, not seven</b>Few enough options to compare at a glance.</div><div class="note reveal" data-n="2"><b>A recommended default</b>The highlighted plan answers “which one is for me?” before anyone asks.</div><div class="note reveal" data-n="3"><b>Details on demand</b>Questions sit in a collapsed FAQ, so they don’t compete with the plans.</div></div></div>
+    <p class="next-stop"><a href="#jakob"><small>Next stop</small>04 Jakob’s law <span class="arrow" aria-hidden="true">↓</span></a></p>
+  </section>
+  <section class="lab-step" id="jakob" data-i="3" aria-labelledby="h-jakob" data-chapter="04 · Jakob’s law">
+    <div class="lab-step-head" data-e>
+      <div>
+        <p class="eyebrow reveal"><span class="act-tag">Think</span>Principle 04 of 10</p>
+        <h2 class="reveal" id="h-jakob">Jakob’s law</h2>
+      </div>
+    </div>
+    <div class="browser-lg" data-e>
+      <div class="bar"><span class="url"><svg aria-hidden="true"><use href="#g-lock"/></svg><span>app.groundwork.app/login</span></span></div>
+      <div class="screen">
+      <div class="step" id="s-jakob">
+      <div class="login">
+        <div class="login-form">
+          <div class="gw-logo"><span class="gw-mark"></span><span>Groundwork</span></div>
+          <form novalidate data-login>
+            <h2>Log in</h2>
+            <p class="sub">Welcome back. Pick up where your team left off.</p>
+            <div class="gw-field f-email"><label for="li-email">Email</label><input class="gw-input" id="li-email" type="email" autocomplete="off" placeholder="you@company.co.uk"></div>
+            <div class="gw-field f-pass"><div class="pw-row"><label class="gw-label" for="li-pass">Password</label><a href="#" data-toast="In a real app, this would email you a reset link.">Forgot password?</a></div><div class="pw-wrap"><input class="gw-input" id="li-pass" type="password" placeholder="Password" autocomplete="off"><button type="button" data-showpw>Show</button></div></div>
+            <label class="remember"><input type="checkbox" checked> Keep me logged in</label>
+            <button class="gw-btn lg login-btn" type="submit">Log in</button>
+            
+            <div class="or">or</div>
+            <div class="sso"><button type="button" class="gw-btn ghost" data-toast="Single sign-on isn’t connected in this demo."><svg aria-hidden="true"><use href="#g-google"/></svg>Continue with Google</button><button type="button" class="gw-btn ghost" data-toast="Single sign-on isn’t connected in this demo."><svg aria-hidden="true"><use href="#g-ms"/></svg>Continue with Microsoft</button></div>
+            <p class="newhere">New to Groundwork? <a href="#" data-toast="This is a demo, so there’s nothing to sign up for.">Start a free trial</a></p>
+          </form>
+        </div>
+        <div class="login-side">
+          <span class="gw-eyebrow sun">Jakob’s law</span>
+          <h2>Familiar beats clever.</h2>
+          <p>People spend most of their time on other websites, so they expect yours to work the same way. That’s Jakob’s law.</p>
+          <p>So this login page puts everything where you’d look for it:</p>
+          <ul><li>Email first, then password</li><li>“Forgot password?” right next to the field it’s about</li><li>One clear button, then the single sign-on options</li></ul>
+        </div>
+      </div>
+      </div>
+      </div>
+    </div>
+    <div class="lab-notes" data-e><p class="notes-title reveal">What to notice</p><div class="notes"><div class="note reveal" data-n="1"><b>The standard order</b>Email, password, button. No surprises, no thinking.</div><div class="note reveal" data-n="2"><b>Help where it’s needed</b>The reset link sits by the password field, which is where people look when they forget it.</div><div class="note reveal" data-n="3"><b>Labels that stay</b>Labels sit above each field, so they don’t vanish when you start typing.</div></div></div>
+    <p class="next-stop"><a href="#disclosure"><small>Next stop</small>05 Progressive disclosure <span class="arrow" aria-hidden="true">↓</span></a></p>
+  </section>
+  <section class="lab-step" id="disclosure" data-i="4" aria-labelledby="h-disclosure" data-chapter="05 · Progressive disclosure">
+    <div class="lab-step-head" data-e>
+      <div>
+        <p class="eyebrow reveal"><span class="act-tag">Think</span>Principle 05 of 10</p>
+        <h2 class="reveal" id="h-disclosure">Progressive disclosure</h2>
+      </div>
+      <div class="lab-tools reveal">
+        <p class="lab-hint">Click through the setup.</p>
+      </div>
+    </div>
+    <div class="browser-lg" data-e>
+      <div class="bar"><span class="url"><svg aria-hidden="true"><use href="#g-lock"/></svg><span>app.groundwork.app/setup</span></span></div>
+      <div class="screen">
+      <div class="step" id="s-disclosure">
+      <div class="setup">
+        <div class="wizard">
+          <div class="gw-logo"><span class="gw-mark"></span><span>Groundwork</span></div>
+          <p class="intro"><b>Progressive disclosure.</b> Setting up a new tool shouldn’t feel like filling in a tax return. So this setup has three short steps, two or three questions at a time, and keeps the advanced options folded away until someone needs them.</p>
+          <ol class="stepper"><li class="cur"><i></i><span>1. Your company</span></li><li><i></i><span>2. First project</span></li><li><i></i><span>3. Your team</span></li></ol>
+          <div class="wz on" data-wz="1"><h3>Tell us about your company</h3>
+            <div class="gw-field"><label>Company name<input class="gw-input" type="text" placeholder="e.g. Brightmoor Construction" style="margin-top:6px;font-weight:400"></label></div>
+            <div class="gw-field"><label>Main trade<select class="gw-input" style="margin-top:6px;font-weight:400"><option>Main contractor</option><option>M&amp;E</option><option>Fit-out</option><option>Civils and groundworks</option></select></label></div>
+            <details class="adv"><summary>Advanced settings <span class="gw-opt">(optional)</span></summary><div class="grid2f"><div class="gw-field"><label>VAT number<input class="gw-input" type="text" placeholder="GB 123 4567 89" style="margin-top:6px;font-weight:400"></label></div><div class="gw-field"><label>Time zone<select class="gw-input" style="margin-top:6px;font-weight:400"><option>London (GMT)</option><option>Dublin (GMT)</option></select></label></div><div class="gw-field"><label>Currency<select class="gw-input" style="margin-top:6px;font-weight:400"><option>GBP (£)</option><option>EUR (€)</option></select></label></div><div class="gw-field"><label>Working week<select class="gw-input" style="margin-top:6px;font-weight:400"><option>Monday to Friday</option><option>Monday to Saturday</option></select></label></div></div></details>
+          </div>
+          <div class="wz" data-wz="2"><h3>Add your first project</h3>
+            <div class="gw-field"><label>Project name<input class="gw-input" type="text" placeholder="e.g. Riverside Clinic fit-out" style="margin-top:6px;font-weight:400"></label></div>
+            <div class="grid2f"><div class="gw-field"><label>Start date<input class="gw-input" type="date" placeholder="" style="margin-top:6px;font-weight:400"></label></div><div class="gw-field"><label>Client <span class="gw-opt">(optional)</span><input class="gw-input" type="text" placeholder="e.g. Riverside Health Trust" style="margin-top:6px;font-weight:400"></label></div></div>
+          </div>
+          <div class="wz" data-wz="3"><h3>Invite your team</h3>
+            <div class="gw-field"><label>Email addresses<textarea class="gw-input" rows="3" placeholder="One per line" style="margin-top:6px;font-weight:400"></textarea></label></div>
+            <div class="gw-field"><label>Their role<select class="gw-input" style="margin-top:6px;font-weight:400"><option>Site manager</option><option>Project manager</option><option>Viewer</option></select></label></div>
+          </div>
+          <div class="wz wz-done" data-wz="4"><div class="done-card"><div class="big"><svg aria-hidden="true"><use href="#g-check"/></svg></div><h3>You’re all set</h3><p>Three short steps instead of one long form.</p></div></div>
+          <div class="wz-actions"><button type="button" class="gw-textlink" data-wz-back hidden>Back</button><span></span><button type="button" class="gw-btn" data-wz-next>Continue</button></div>
+          
+        </div>
+      </div>
+      </div>
+      </div>
+    </div>
+    <div class="lab-notes" data-e><p class="notes-title reveal">What to notice</p><div class="notes"><div class="note reveal" data-n="1"><b>Chunked into steps</b>Three small steps feel quicker than one long page, even with the same questions.</div><div class="note reveal" data-n="2"><b>Progress you can see</b>The bar shows where you are and how much is left.</div><div class="note reveal" data-n="3"><b>Advanced, but optional</b>Rarely used settings are one click away instead of in everyone’s way.</div></div></div>
+    <p class="next-stop"><a href="#recognition"><small>Next stop</small>06 Recognition over recall <span class="arrow" aria-hidden="true">↓</span></a></p>
+  </section>
+  <section class="lab-step" id="recognition" data-i="5" aria-labelledby="h-recognition" data-chapter="06 · Recognition over recall">
+    <div class="lab-step-head" data-e>
+      <div>
+        <p class="eyebrow reveal"><span class="act-tag">Think</span>Principle 06 of 10</p>
+        <h2 class="reveal" id="h-recognition">Recognition over recall</h2>
+      </div>
+      <div class="lab-tools reveal">
+        <p class="lab-hint">Click into the search bar.</p>
+      </div>
+    </div>
+    <div class="browser-lg" data-e>
+      <div class="bar"><span class="url"><svg aria-hidden="true"><use href="#g-lock"/></svg><span>app.groundwork.app/dashboard</span></span></div>
+      <div class="screen">
+      <div class="step" id="s-recognition">
+      <div class="gw-app"><aside class="gw-side"><div class="gw-logo"><span class="gw-mark"></span><span>Groundwork</span></div><p class="grp">Work</p><span class="it cur" title="Dashboard"><svg aria-hidden="true"><use href="#g-grid"/></svg><span class="lbl">Dashboard</span></span><span class="it" title="Projects"><svg aria-hidden="true"><use href="#g-folder"/></svg><span class="lbl">Projects</span></span><span class="it" title="Reports"><svg aria-hidden="true"><use href="#g-file"/></svg><span class="lbl">Reports</span></span><span class="it" title="Schedule"><svg aria-hidden="true"><use href="#g-cal"/></svg><span class="lbl">Schedule</span></span><p class="grp">Team</p><span class="it" title="People"><svg aria-hidden="true"><use href="#g-users"/></svg><span class="lbl">People</span></span><span class="it" title="Subcontractors"><svg aria-hidden="true"><use href="#g-truck"/></svg><span class="lbl">Subcontractors</span></span><p class="grp">Account</p><span class="it" title="Settings"><svg aria-hidden="true"><use href="#g-gear"/></svg><span class="lbl">Settings</span></span><div class="user"><span class="avatar" aria-hidden="true">AK</span><span><b>Alex Kim</b>Project manager</span></div></aside><div class="gw-main"><div class="gw-top"><div class="crumbs"><b>Dashboard</b></div>
+          <label class="gw-search"><svg aria-hidden="true"><use href="#g-search"/></svg><span class="sr-only">Search</span><input type="search" placeholder="Search projects, snags and reports">
+            <span class="recent"><small>Recent searches</small><span><svg aria-hidden="true"><use href="#g-clock"/></svg>Riverside snags</span><span><svg aria-hidden="true"><use href="#g-clock"/></svg>Quayside drawings</span><span><svg aria-hidden="true"><use href="#g-clock"/></svg>Alex’s open tasks</span></span></label>
+          <span class="avatar" aria-hidden="true">AK</span></div><div class="gw-content">
+        <div class="principle "><span class="pi"><svg aria-hidden="true"><use href="#g-eye"/></svg></span><div><h3>Good morning, Alex. Everything you need is already on screen.</h3><p>You shouldn’t have to remember where things are. Recognition over recall means showing people their options instead of making them remember them: icons with labels, breadcrumbs, recently viewed work, and your past searches as soon as you click into search.</p></div></div>
+        <div class="kpis"><div class="kpi"><span>Live projects</span><b>18</b><small>Across 7 sectors</small></div><div class="kpi"><span>Open snags</span><b>12</b><small>5 due this week</small></div><div class="kpi"><span>Reports due</span><b>3</b><small>Next one on Friday</small></div><div class="kpi"><span>Next handover</span><b>4 days</b><small>Riverside Clinic fit-out</small></div></div>
+        <div class="two recall-help">
+          <div class="panel"><h3>Recently viewed</h3><ul class="rv"><li><span class="thumb"><svg aria-hidden="true"><use href="#g-folder"/></svg></span><span><b>Riverside Clinic fit-out</b><small>Project · 10 minutes ago</small></span><svg aria-hidden="true"><use href="#g-arrow"/></svg></li><li><span class="thumb"><svg aria-hidden="true"><use href="#g-alert"/></svg></span><span><b>Snag #214: cracked tile, ward corridor</b><small>Snag · 1 hour ago</small></span><svg aria-hidden="true"><use href="#g-arrow"/></svg></li><li><span class="thumb"><svg aria-hidden="true"><use href="#g-file"/></svg></span><span><b>Oakfield House, October report</b><small>Report · yesterday</small></span><svg aria-hidden="true"><use href="#g-arrow"/></svg></li><li><span class="thumb"><svg aria-hidden="true"><use href="#g-folder"/></svg></span><span><b>Harbour Street Primary School</b><small>Project · yesterday</small></span><svg aria-hidden="true"><use href="#g-arrow"/></svg></li></ul></div>
+          <div class="panel resume"><h3>Pick up where you left off</h3><p style="margin:0;font-size:14.5px"><b style="color:var(--gw-ink)">Draft: weekly progress report</b><br>Riverside Clinic fit-out · last edited 25 minutes ago</p><div class="bar"><i></i></div><small style="color:var(--gw-muted)">70% complete</small><button type="button" class="gw-btn sm" style="align-self:flex-start" data-toast="Right where you left it.">Continue draft</button></div>
+        </div></div></div></div>
+      </div>
+      </div>
+    </div>
+    <div class="lab-notes" data-e><p class="notes-title reveal">What to notice</p><div class="notes"><div class="note reveal" data-n="1"><b>Labels next to icons</b>An icon on its own is a guessing game. With a label, it’s an answer.</div><div class="note reveal" data-n="2"><b>Recent and resumable</b>Recently viewed work and unfinished drafts are waiting on the dashboard.</div><div class="note reveal" data-n="3"><b>Search remembers for you</b>Click into the search bar to see your recent searches.</div></div></div>
+    <p class="next-stop"><a href="#act-do"><small>Next</small>Part 3: Do <span class="arrow" aria-hidden="true">↓</span></a></p>
+  </section>
+
+  <!-- Part 3: "Do" acts out its own name as it scrolls to the middle of the screen -->
+  <section class="act act--do" id="act-do" data-e data-chapter="Part 3 · Do">
+    <div class="act-in">
+      <p class="act-step">Part 3 of 4</p>
+      <h2 class="act-word" data-split>Do<span class="star-stop">.</span></h2>
+      <p class="act-line">Two principles about what happens when someone presses a button, and when they get it wrong.</p>
+    </div>
+  </section>
+  <section class="lab-step" id="feedback" data-i="6" aria-labelledby="h-feedback" data-chapter="07 · Feedback and system status">
+    <div class="lab-step-head" data-e>
+      <div>
+        <p class="eyebrow reveal"><span class="act-tag">Do</span>Principle 07 of 10</p>
+        <h2 class="reveal" id="h-feedback">Feedback and system status</h2>
+      </div>
+      <div class="lab-tools reveal">
+        <p class="lab-hint">Press “Generate report” and see how it feels.</p>
+      </div>
+    </div>
+    <div class="browser-lg" data-e>
+      <div class="bar"><span class="url"><svg aria-hidden="true"><use href="#g-lock"/></svg><span>app.groundwork.app/reports</span></span></div>
+      <div class="screen">
+      <div class="step" id="s-feedback">
+      <div class="gw-app"><aside class="gw-side"><div class="gw-logo"><span class="gw-mark"></span><span>Groundwork</span></div><p class="grp">Work</p><span class="it" title="Dashboard"><svg aria-hidden="true"><use href="#g-grid"/></svg><span class="lbl">Dashboard</span></span><span class="it" title="Projects"><svg aria-hidden="true"><use href="#g-folder"/></svg><span class="lbl">Projects</span></span><span class="it cur" title="Reports"><svg aria-hidden="true"><use href="#g-file"/></svg><span class="lbl">Reports</span></span><span class="it" title="Schedule"><svg aria-hidden="true"><use href="#g-cal"/></svg><span class="lbl">Schedule</span></span><p class="grp">Team</p><span class="it" title="People"><svg aria-hidden="true"><use href="#g-users"/></svg><span class="lbl">People</span></span><span class="it" title="Subcontractors"><svg aria-hidden="true"><use href="#g-truck"/></svg><span class="lbl">Subcontractors</span></span><p class="grp">Account</p><span class="it" title="Settings"><svg aria-hidden="true"><use href="#g-gear"/></svg><span class="lbl">Settings</span></span><div class="user"><span class="avatar" aria-hidden="true">AK</span><span><b>Alex Kim</b>Project manager</span></div></aside><div class="gw-main"><div class="gw-top"><div class="crumbs">Reports <span aria-hidden="true">/</span> <b>New report</b></div>
+          <label class="gw-search"><svg aria-hidden="true"><use href="#g-search"/></svg><span class="sr-only">Search</span><input type="search" placeholder="Search projects, snags and reports">
+            <span class="recent"><small>Recent searches</small><span><svg aria-hidden="true"><use href="#g-clock"/></svg>Riverside snags</span><span><svg aria-hidden="true"><use href="#g-clock"/></svg>Quayside drawings</span><span><svg aria-hidden="true"><use href="#g-clock"/></svg>Alex’s open tasks</span></span></label>
+          <span class="avatar" aria-hidden="true">AK</span></div><div class="gw-content">
+        <div class="gw-pagehead"><div><h2>Reports</h2><p>Monthly client reports, built from your site diaries and photos.</p></div></div>
+        <div class="principle "><span class="pi"><svg aria-hidden="true"><use href="#g-bell"/></svg></span><div><h3>Always tell people what’s happening.</h3><p>When something takes more than a moment, a good system says what it’s doing, how far along it is and when it’s finished. Without that, people click again, refresh, or assume it’s broken. Press “Generate report” to see it.</p></div></div>
+        <div class="report">
+          <div class="panel report-form"><h3>New client report</h3>
+            <div class="gw-field"><label class="gw-label" for="rp-proj">Project</label><select class="gw-input" id="rp-proj"><option>Riverside Clinic fit-out</option><option>Harbour Street Primary School</option><option>Oakfield House offices</option></select></div>
+            <div class="gw-field"><label class="gw-label" for="rp-per">Period</label><select class="gw-input" id="rp-per"><option>This month</option><option>Last month</option></select></div>
+            <label class="chk"><input type="checkbox" checked> Include site photos</label>
+            <button type="button" class="gw-btn" id="gen">Generate report</button>
+            <div class="progress" id="prog" aria-live="polite"><div class="track"><i></i></div><div class="meta"><span id="progLabel">Starting…</span><span id="progPct">0%</span></div>
+              <ol><li><span class="st"></span>Collecting site diaries</li><li><span class="st"></span>Adding 48 photos</li><li><span class="st"></span>Building the PDF</li></ol></div>
+            <div class="ready" id="ready"><span style="display:flex;gap:8px;align-items:center"><svg aria-hidden="true"><use href="#g-check"/></svg>Your report is ready.</span><button type="button" class="gw-btn sm" data-toast="It’s a demo, so there’s no real PDF. But you knew exactly when it was done.">Download PDF</button></div>
+          </div>
+          <div class="panel"><h3>Recent reports</h3><ul class="files" id="files"><li><span class="ic">PDF</span><span><b>Oakfield House, October</b><small>Generated 3 November</small></span><span class="badge ok"><svg aria-hidden="true"><use href="#g-check"/></svg>Sent</span></li><li><span class="ic">PDF</span><span><b>Quayside Hotel, October</b><small>Generated 1 November</small></span><span class="badge ok"><svg aria-hidden="true"><use href="#g-check"/></svg>Sent</span></li></ul></div>
+        </div></div></div></div>
+      </div>
+      </div>
+    </div>
+    <div class="lab-notes" data-e><p class="notes-title reveal">What to notice</p><div class="notes"><div class="note reveal" data-n="1"><b>Instant acknowledgement</b>The button changes the moment you press it, so you know it worked.</div><div class="note reveal" data-n="2"><b>Progress with detail</b>A bar and named steps show how far along it is and what’s happening.</div><div class="note reveal" data-n="3"><b>A clear finish</b>A success message and a download button, instead of leaving people to guess.</div></div></div>
+    <p class="next-stop"><a href="#prevent"><small>Next stop</small>08 Error prevention and recovery <span class="arrow" aria-hidden="true">↓</span></a></p>
+  </section>
+  <section class="lab-step" id="prevent" data-i="7" aria-labelledby="h-prevent" data-chapter="08 · Error prevention and recovery">
+    <div class="lab-step-head" data-e>
+      <div>
+        <p class="eyebrow reveal"><span class="act-tag">Do</span>Principle 08 of 10</p>
+        <h2 class="reveal" id="h-prevent">Error prevention and recovery</h2>
+      </div>
+      <div class="lab-tools reveal">
+        <p class="lab-hint">Delete a project, then change your mind.</p>
+      </div>
+    </div>
+    <div class="browser-lg" data-e>
+      <div class="bar"><span class="url"><svg aria-hidden="true"><use href="#g-lock"/></svg><span>app.groundwork.app/projects</span></span></div>
+      <div class="screen">
+      <div class="step" id="s-prevent">
+      <div class="gw-app"><aside class="gw-side"><div class="gw-logo"><span class="gw-mark"></span><span>Groundwork</span></div><p class="grp">Work</p><span class="it" title="Dashboard"><svg aria-hidden="true"><use href="#g-grid"/></svg><span class="lbl">Dashboard</span></span><span class="it cur" title="Projects"><svg aria-hidden="true"><use href="#g-folder"/></svg><span class="lbl">Projects</span></span><span class="it" title="Reports"><svg aria-hidden="true"><use href="#g-file"/></svg><span class="lbl">Reports</span></span><span class="it" title="Schedule"><svg aria-hidden="true"><use href="#g-cal"/></svg><span class="lbl">Schedule</span></span><p class="grp">Team</p><span class="it" title="People"><svg aria-hidden="true"><use href="#g-users"/></svg><span class="lbl">People</span></span><span class="it" title="Subcontractors"><svg aria-hidden="true"><use href="#g-truck"/></svg><span class="lbl">Subcontractors</span></span><p class="grp">Account</p><span class="it" title="Settings"><svg aria-hidden="true"><use href="#g-gear"/></svg><span class="lbl">Settings</span></span><div class="user"><span class="avatar" aria-hidden="true">AK</span><span><b>Alex Kim</b>Project manager</span></div></aside><div class="gw-main"><div class="gw-top"><div class="crumbs"><b>Projects</b></div>
+          <label class="gw-search"><svg aria-hidden="true"><use href="#g-search"/></svg><span class="sr-only">Search</span><input type="search" placeholder="Search projects, snags and reports">
+            <span class="recent"><small>Recent searches</small><span><svg aria-hidden="true"><use href="#g-clock"/></svg>Riverside snags</span><span><svg aria-hidden="true"><use href="#g-clock"/></svg>Quayside drawings</span><span><svg aria-hidden="true"><use href="#g-clock"/></svg>Alex’s open tasks</span></span></label>
+          <span class="avatar" aria-hidden="true">AK</span></div><div class="gw-content">
+        <div class="gw-pagehead"><div><h2>Projects</h2><p>Six live projects in your region.</p></div><button type="button" class="gw-btn sm" data-toast="Creating projects isn’t part of this demo."><svg aria-hidden="true"><use href="#g-plus"/></svg>New project</button></div>
+        <div class="principle "><span class="pi"><svg aria-hidden="true"><use href="#g-shield"/></svg></span><div><h3>Make mistakes hard, and easy to undo.</h3><p>Dangerous actions live in a menu, away from everyday ones, and they’re labelled in red. If you do delete something, you get a few seconds to change your mind. Try deleting a project.</p></div></div>
+        <table class="ptable"><thead><tr><th scope="col">Project</th><th scope="col">Manager</th><th scope="col">Handover</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="ptbody"></tbody></table>
+        <button type="button" class="gw-textlink reset" id="resetRows">Reset the demo</button></div></div></div>
+      </div>
+      </div>
+    </div>
+    <div class="lab-notes" data-e><p class="notes-title reveal">What to notice</p><div class="notes"><div class="note reveal" data-n="1"><b>Distance from danger</b>Delete sits at the bottom of a menu, not next to Edit where it’s easy to hit by accident.</div><div class="note reveal" data-n="2"><b>Clear labelling</b>Destructive actions are red and say exactly what they’ll do.</div><div class="note reveal" data-n="3"><b>Undo beats “Are you sure?”</b>An undo is quicker for everyone, and it still saves the day when it matters.</div></div></div>
+    <p class="next-stop"><a href="#act-feel"><small>Next</small>Part 4: Feel <span class="arrow" aria-hidden="true">↓</span></a></p>
+  </section>
+
+  <!-- Part 4: "Feel" acts out its own name as it scrolls to the middle of the screen -->
+  <section class="act act--feel" id="act-feel" data-e data-chapter="Part 4 · Feel">
+    <div class="act-in">
+      <p class="act-step">Part 4 of 4</p>
+      <h2 class="act-word" data-split>Feel<span class="star-stop">.</span></h2>
+      <p class="act-line">Two principles about how it feels to use, for everyone, right to the end.</p>
+    </div>
+  </section>
+  <section class="lab-step" id="a11y" data-i="8" aria-labelledby="h-a11y" data-chapter="09 · Accessible by design">
+    <div class="lab-step-head" data-e>
+      <div>
+        <p class="eyebrow reveal"><span class="act-tag">Feel</span>Principle 09 of 10</p>
+        <h2 class="reveal" id="h-a11y">Accessible by design</h2>
+      </div>
+      <div class="lab-tools reveal">
+        <p class="lab-hint">Turn on the simulation, or press Tab to see the focus rings.</p>
+      </div>
+    </div>
+    <div class="browser-lg" data-e>
+      <div class="bar"><span class="url"><svg aria-hidden="true"><use href="#g-lock"/></svg><span>app.groundwork.app/status</span></span></div>
+      <div class="screen">
+      <div class="step" id="s-a11y">
+      <div class="gw-app"><aside class="gw-side"><div class="gw-logo"><span class="gw-mark"></span><span>Groundwork</span></div><p class="grp">Work</p><span class="it" title="Dashboard"><svg aria-hidden="true"><use href="#g-grid"/></svg><span class="lbl">Dashboard</span></span><span class="it cur" title="Projects"><svg aria-hidden="true"><use href="#g-folder"/></svg><span class="lbl">Projects</span></span><span class="it" title="Reports"><svg aria-hidden="true"><use href="#g-file"/></svg><span class="lbl">Reports</span></span><span class="it" title="Schedule"><svg aria-hidden="true"><use href="#g-cal"/></svg><span class="lbl">Schedule</span></span><p class="grp">Team</p><span class="it" title="People"><svg aria-hidden="true"><use href="#g-users"/></svg><span class="lbl">People</span></span><span class="it" title="Subcontractors"><svg aria-hidden="true"><use href="#g-truck"/></svg><span class="lbl">Subcontractors</span></span><p class="grp">Account</p><span class="it" title="Settings"><svg aria-hidden="true"><use href="#g-gear"/></svg><span class="lbl">Settings</span></span><div class="user"><span class="avatar" aria-hidden="true">AK</span><span><b>Alex Kim</b>Project manager</span></div></aside><div class="gw-main"><div class="gw-top"><div class="crumbs">Projects <span aria-hidden="true">/</span> <b>Status board</b></div>
+          <label class="gw-search"><svg aria-hidden="true"><use href="#g-search"/></svg><span class="sr-only">Search</span><input type="search" placeholder="Search projects, snags and reports">
+            <span class="recent"><small>Recent searches</small><span><svg aria-hidden="true"><use href="#g-clock"/></svg>Riverside snags</span><span><svg aria-hidden="true"><use href="#g-clock"/></svg>Quayside drawings</span><span><svg aria-hidden="true"><use href="#g-clock"/></svg>Alex’s open tasks</span></span></label>
+          <span class="avatar" aria-hidden="true">AK</span></div><div class="gw-content">
+        <div class="gw-pagehead"><div><h2>Status board</h2><p>Every live project at a glance.</p></div><div class="a11y-tools"><label class="sim"><input type="checkbox" id="simToggle"><span class="tr" aria-hidden="true"></span>Simulate colour blindness</label></div></div>
+        <div class="principle "><span class="pi"><svg aria-hidden="true"><use href="#g-a11y"/></svg></span><div><h3>Design for everyone.</h3><p>Around 1 in 12 men have some form of colour blindness, and lots of people use a keyboard instead of a mouse. So status is never shown by colour alone, the text is dark enough to read comfortably, and every button shows where you are when you press Tab.</p></div></div>
+        <div class="board"><div class="bcard"><div class="top2"><span><b>Riverside Clinic fit-out</b><br><small>Healthcare · Priya N.</small></span><span class="badge ok"><svg aria-hidden="true"><use href="#g-check"/></svg>On track</span></div><div class="bar"><i style="width:92%"></i></div><small>92% complete</small><button type="button" class="gw-btn sm ghost" data-toast="Opening projects isn’t part of this demo.">Open project</button></div><div class="bcard"><div class="top2"><span><b>Westfield Depot</b><br><small>Industrial · Ama K.</small></span><span class="badge late"><svg aria-hidden="true"><use href="#g-clock"/></svg>Delayed</span></div><div class="bar"><i style="width:88%"></i></div><small>88% complete</small><button type="button" class="gw-btn sm ghost" data-toast="Opening projects isn’t part of this demo.">Open project</button></div><div class="bcard"><div class="top2"><span><b>Harbour Street Primary</b><br><small>Education · Sam O.</small></span><span class="badge risk"><svg aria-hidden="true"><use href="#g-alert"/></svg>At risk</span></div><div class="bar"><i style="width:64%"></i></div><small>64% complete</small><button type="button" class="gw-btn sm ghost" data-toast="Opening projects isn’t part of this demo.">Open project</button></div><div class="bcard"><div class="top2"><span><b>Oakfield House offices</b><br><small>Commercial · Tom B.</small></span><span class="badge ok"><svg aria-hidden="true"><use href="#g-check"/></svg>On track</span></div><div class="bar"><i style="width:78%"></i></div><small>78% complete</small><button type="button" class="gw-btn sm ghost" data-toast="Opening projects isn’t part of this demo.">Open project</button></div><div class="bcard"><div class="top2"><span><b>Kingsway Library</b><br><small>Public · Ama K.</small></span><span class="badge late"><svg aria-hidden="true"><use href="#g-clock"/></svg>Delayed</span></div><div class="bar"><i style="width:35%"></i></div><small>35% complete</small><button type="button" class="gw-btn sm ghost" data-toast="Opening projects isn’t part of this demo.">Open project</button></div><div class="bcard"><div class="top2"><span><b>Victoria Court housing</b><br><small>Residential · Sam O.</small></span><span class="badge risk"><svg aria-hidden="true"><use href="#g-alert"/></svg>At risk</span></div><div class="bar"><i style="width:67%"></i></div><small>67% complete</small><button type="button" class="gw-btn sm ghost" data-toast="Opening projects isn’t part of this demo.">Open project</button></div></div></div></div></div>
+      </div>
+      </div>
+    </div>
+    <div class="lab-notes" data-e><p class="notes-title reveal">What to notice</p><div class="notes"><div class="note reveal" data-n="1"><b>Colour plus words</b>Every status has an icon and a label, so it still works when the simulation is on.</div><div class="note reveal" data-n="2"><b>Readable contrast</b>Text and badges are dark enough to read comfortably, even on a bright screen.</div><div class="note reveal" data-n="3"><b>Keyboard friendly</b>Press Tab and every button shows a clear focus ring.</div></div></div>
+    <p class="next-stop"><a href="#peak"><small>Next stop</small>10 The peak-end rule <span class="arrow" aria-hidden="true">↓</span></a></p>
+  </section>
+  <section class="lab-step" id="peak" data-i="9" aria-labelledby="h-peak" data-chapter="10 · The peak-end rule">
+    <div class="lab-step-head" data-e>
+      <div>
+        <p class="eyebrow reveal"><span class="act-tag">Feel</span>Principle 10 of 10</p>
+        <h2 class="reveal" id="h-peak">The peak-end rule</h2>
+      </div>
+    </div>
+    <div class="browser-lg" data-e>
+      <div class="bar"><span class="url"><svg aria-hidden="true"><use href="#g-lock"/></svg><span>groundwork.app/finish</span></span></div>
+      <div class="screen">
+      <div class="step" id="s-peak">
+      <div class="finale">
+        <div class="burst" aria-hidden="true"><i style="--x:201px;--y:33px;animation-delay:0.38s"></i><i style="--x:246px;--y:87px;animation-delay:0.28s"></i><i style="--x:199px;--y:147px;animation-delay:0.16s"></i><i style="--x:76px;--y:162px;animation-delay:0.18s"></i><i style="--x:7px;--y:247px;animation-delay:0.19s"></i><i style="--x:-82px;--y:219px;animation-delay:0.48s"></i><i style="--x:-170px;--y:154px;animation-delay:0.49s"></i><i style="--x:-259px;--y:146px;animation-delay:0.25s"></i><i style="--x:-195px;--y:55px;animation-delay:0.26s"></i><i style="--x:-181px;--y:-27px;animation-delay:0.35s"></i><i style="--x:-157px;--y:-80px;animation-delay:0.34s"></i><i style="--x:-94px;--y:-74px;animation-delay:0.22s"></i><i style="--x:13px;--y:-128px;animation-delay:0.26s"></i><i style="--x:99px;--y:-116px;animation-delay:0.25s"></i><i style="--x:213px;--y:-85px;animation-delay:0.24s"></i><i style="--x:236px;--y:-24px;animation-delay:0.46s"></i></div>
+        <div class="trophy"><svg aria-hidden="true"><use href="#g-flag"/></svg></div>
+        <span class="gw-eyebrow">The peak-end rule</span>
+        <h2 class="gw-h1">You made it to the end.</h2>
+        <p class="gw-lead" style="margin-left:auto;margin-right:auto">That’s no accident. People remember an experience mostly by its best moment and how it ends. So instead of fading out into a footer, this tour finishes on a high, with a recap of everything you’ve seen.</p>
+        <p style="max-width:600px;margin:0 auto;font-size:16px">And the progress bar at the top? That’s the goal-gradient effect: the closer people get to the finish, the more motivated they are to reach it.</p>
+        <ul class="recap"><li><button type="button" data-go="hierarchy"><small><svg aria-hidden="true"><use href="#g-check"/></svg>01</small><b>Visual hierarchy</b></button></li><li><button type="button" data-go="proximity"><small><svg aria-hidden="true"><use href="#g-check"/></svg>02</small><b>Proximity and similarity</b></button></li><li><button type="button" data-go="hicks"><small><svg aria-hidden="true"><use href="#g-check"/></svg>03</small><b>Hick’s law</b></button></li><li><button type="button" data-go="jakob"><small><svg aria-hidden="true"><use href="#g-check"/></svg>04</small><b>Jakob’s law</b></button></li><li><button type="button" data-go="disclosure"><small><svg aria-hidden="true"><use href="#g-check"/></svg>05</small><b>Progressive disclosure</b></button></li><li><button type="button" data-go="recognition"><small><svg aria-hidden="true"><use href="#g-check"/></svg>06</small><b>Recognition over recall</b></button></li><li><button type="button" data-go="feedback"><small><svg aria-hidden="true"><use href="#g-check"/></svg>07</small><b>Feedback and system status</b></button></li><li><button type="button" data-go="prevent"><small><svg aria-hidden="true"><use href="#g-check"/></svg>08</small><b>Error prevention and recovery</b></button></li><li><button type="button" data-go="a11y"><small><svg aria-hidden="true"><use href="#g-check"/></svg>09</small><b>Accessible by design</b></button></li><li><button type="button" data-go="peak" aria-current="true"><small><svg aria-hidden="true"><use href="#g-check"/></svg>10</small><b>The peak-end rule</b></button></li></ul>
+      </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lab-cta" id="labCta" data-chapter="That’s the tour">
+    <p class="eyebrow">That’s the tour</p>
+    <h2>Like what you see<span class="star-stop">?</span></h2>
+    <p>I bring the same thinking to every project, from a SaaS dashboard to a client’s social feed. If you’re hiring, I’d love to hear from you.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="mailto:leahhendricks99@gmail.com">Email me <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/leahhendricks" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="../cv.pdf" target="_blank" rel="noopener">Download CV</a>
+      <a class="btn btn-ghost" href="../index.html#work">See my work</a>
+    </div>
+    <button type="button" class="confetti-btn" id="confettiBtn"><svg aria-hidden="true"><use href="#spark"/></svg>Replay the confetti</button>
+  </section>
+</main>
+<p class="lab-foot">Groundwork is a made-up product with dummy data. Designed and built by Leah Hendricks.</p>
+<div class="gw-toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastBtn" hidden>Undo</button></div>
+
+<script src="../assets/js/site.js?v=4"></script>
+<script src="lab.js?v=4"></script>
+<script src="confetti.js"></script>
+</body>
+</html>

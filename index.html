@@ -1,21 +1,328 @@
 <!doctype html>
-<html lang="en-ZA">
+<html lang="en-ZA" data-palette="lilac" data-mode="light" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>LH.</title>
-<!-- Holding page for the bare github.io address. Deliberately does not link to the portfolio. -->
+<title>Leah Hendricks · Social Media Strategist</title>
+<meta name="description" content="Portfolio of Leah Hendricks, a Cape Town social media strategist with a UX and psychology background.">
+<script>(function(){var d=document.documentElement,p,m,o;try{o=localStorage.getItem('lh-theme');p=localStorage.getItem('lh-palette');m=localStorage.getItem('lh-mode');if(!p&&o)p=(o==='dusk'||o==='night')?'sunset':'lilac';if(!m&&o)m=o==='night'?'dark':'light'}catch(e){}if(p!=='lilac'&&p!=='sunset')p='lilac';if(m!=='light'&&m!=='dark')m=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';d.setAttribute('data-palette',p);d.setAttribute('data-mode',m)})()</script>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
-<style>
-  :root { --bg:#FBFAFF; --grad:linear-gradient(120deg,#8A63C9,#9C86E6,#6F9EEB); color-scheme:light; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#110E1A; --grad:linear-gradient(120deg,#B79CFF,#FF8FC7,#FFC29A); color-scheme:dark; } }
-  html, body { margin:0; height:100%; }
-  body { display:grid; place-items:center; background:var(--bg); }
-  h1 { font-family:"UnifrakturMaguntia",serif; font-weight:400; font-size:clamp(72px,16vw,140px); margin:0; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
-</style>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,401,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css?v=4">
+<link rel="stylesheet" href="assets/css/base.css?v=4">
+<link rel="stylesheet" href="assets/css/home.css?v=4">
 </head>
-<body>
-  <h1>LH.</h1>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="tw-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--tw1)"/><stop offset=".55" style="stop-color:var(--tw2)"/><stop offset="1" style="stop-color:var(--tw3)"/></linearGradient>
+    <path id="burst" d="M60 4 L66.5 44.3 L83.3 36.7 L75.7 53.5 L116 60 L75.7 66.5 L83.3 83.3 L66.5 75.7 L60 116 L53.5 75.7 L36.7 83.3 L44.3 66.5 L4 60 L44.3 53.5 L36.7 36.7 L53.5 44.3Z"/>
+  </defs>
+  <symbol id="sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h10"/></symbol>
+</svg>
+<style>
+  :root, :root[data-palette="lilac"] { --tw1:#8A63C9; --tw2:#9C86E6; --tw3:#6F9EEB; --tw-face:#211D36; --tw-blush:#F5A3C7; }
+  :root[data-palette="lilac"][data-mode="dark"] { --tw1:#A98BFF; --tw2:#8FA8FF; --tw3:#7CC4F5; --tw-face:#0D1020; }
+  :root[data-palette="sunset"] { --tw1:#9A73B5; --tw2:#E58FB8; --tw3:#FFB48F; --tw-face:#2B2238; --tw-blush:#FF8FB0; }
+  :root[data-palette="sunset"][data-mode="dark"] { --tw1:#B79CFF; --tw2:#FF8FC7; --tw3:#FFC29A; --tw-face:#110E1A; --tw-blush:#FF6FAE; }
+</style>
+
+<header class="hero site-header">
+  <!-- The stars are Leo and Capricornus, placed from their real positions in the sky
+       (north up, east to the left, like a star chart). Size follows brightness. They are two
+       star signs that mean something to me, drawn as two separate figures. They come out
+       one by one when the page opens, and the sky turns slowly as you scroll.
+       Each <g> is: where the star sits, how big it is, and when it appears. -->
+  <svg class="sky" viewBox="0 0 400 480" aria-hidden="true">
+    <g class="sky-turn">
+      <path class="sky-line" d="M299.6 166.4 L302.3 113.7 M302.3 113.7 L269.4 79.8 M269.4 79.8 L278.0 40.5 M278.0 40.5 L337.1 12.0 M337.1 12.0 L358.1 36.6 M269.4 79.8 L128.8 72.3 M128.8 72.3 L38.0 137.8 M38.0 137.8 L128.5 128.3 M128.5 128.3 L128.8 72.3 M128.5 128.3 L299.6 166.4"/>
+      <path class="sky-line" d="M357.6 290.0 L349.9 314.6 M349.9 314.6 L233.0 341.6 M233.0 341.6 L190.5 337.2 M190.5 337.2 L144.1 335.3 M144.1 335.3 L126.0 329.4 M126.0 329.4 L149.8 366.1 M149.8 366.1 L179.0 398.5 M179.0 398.5 L269.7 448.1 M269.7 448.1 L284.3 430.0 M284.3 430.0 L349.9 314.6"/>
+      <g class="st" style="--s:30; --d:0.15s" transform="translate(299.6 166.4)"><use href="#burst" fill="url(#tw-g)"/></g>   <!-- Regulus -->
+      <g class="st" style="--s:24; --d:0.28s" transform="translate(269.4 79.8)"><use href="#burst" fill="url(#tw-g)"/></g>   <!-- Algieba -->
+      <g class="st" style="--s:24; --d:0.41s" transform="translate(38.0 137.8)"><use href="#burst" fill="url(#tw-g)"/></g>   <!-- Denebola -->
+      <g class="st" style="--s:21; --d:0.54s" transform="translate(128.8 72.3)"><use href="#burst" fill="url(#tw-g)"/></g>   <!-- Zosma -->
+      <g class="st" style="--s:18; --d:0.67s" transform="translate(358.1 36.6)"><use href="#burst" fill="url(#tw-g)"/></g>   <!-- Algenubi -->
+      <g class="st" style="--s:15; --d:0.8s" transform="translate(128.5 128.3)"><use href="#burst" fill="url(#tw-g)"/></g>   <!-- Chertan -->
+      <g class="st" style="--s:14; --d:0.93s" transform="translate(278.0 40.5)"><use href="#burst" fill="url(#tw-g)"/></g>   <!-- Adhafera -->
+      <g class="st" style="--s:14; --d:1.06s" transform="translate(302.3 113.7)"><use href="#burst" fill="url(#tw-g)"/></g>   <!-- Eta Leonis -->
+      <g class="st" style="--s:12; --d:1.19s" transform="translate(337.1 12.0)"><use href="#burst" fill="url(#tw-g)"/></g>   <!-- Rasalas -->
+      <g class="st" style="--s:18; --d:1.0s" transform="translate(126.0 329.4)"><use href="#burst" fill="url(#tw-g)"/></g>   <!-- Deneb Algedi -->
+      <g class="st" style="--s:17; --d:1.11s" transform="translate(349.9 314.6)"><use href="#burst" fill="url(#tw-g)"/></g>   <!-- Dabih -->
+      <g class="st" style="--s:13; --d:1.22s" transform="translate(357.6 290.0)"><use href="#burst" fill="url(#tw-g)"/></g>   <!-- Algedi -->
+      <g class="st" style="--s:12; --d:1.33s" transform="translate(144.1 335.3)"><use href="#burst" fill="url(#tw-g)"/></g>   <!-- Nashira -->
+      <g class="st" style="--s:12; --d:1.44s" transform="translate(179.0 398.5)"><use href="#burst" fill="url(#tw-g)"/></g>   <!-- Zeta Capricorni -->
+      <g class="st" style="--s:12; --d:1.55s" transform="translate(233.0 341.6)"><use href="#burst" fill="url(#tw-g)"/></g>   <!-- Theta Capricorni -->
+      <g class="st" style="--s:12; --d:1.66s" transform="translate(269.7 448.1)"><use href="#burst" fill="url(#tw-g)"/></g>   <!-- Omega Capricorni -->
+      <g class="st" style="--s:12; --d:1.77s" transform="translate(284.3 430.0)"><use href="#burst" fill="url(#tw-g)"/></g>   <!-- Psi Capricorni -->
+      <g class="st" style="--s:12; --d:1.88s" transform="translate(190.5 337.2)"><use href="#burst" fill="url(#tw-g)"/></g>   <!-- Iota Capricorni -->
+      <g class="st" style="--s:12; --d:1.99s" transform="translate(149.8 366.1)"><use href="#burst" fill="url(#tw-g)"/></g>   <!-- Castra -->
+    </g>
+  </svg>
+  <div class="wrap">
+    <nav class="top" aria-label="Main">
+      <a class="logo" href="index.html" aria-label="Leah Hendricks, home">LH.</a>
+      <ul class="links">
+        <li class="nav-page"><a href="#work" aria-current="page">Work</a></li>
+        <li class="nav-page"><a href="lab/index.html">Lab</a></li>
+        <li class="nav-page"><a href="about.html">About</a></li>
+        <li class="nav-page"><a href="cv.pdf" target="_blank" rel="noopener">CV</a></li>
+        <li>
+          <div class="toggle" role="group" aria-label="Colour theme">
+            <button type="button" data-palette-set="lilac" aria-pressed="true" title="Lilac sky colours"><span class="swatch" aria-hidden="true"></span><span class="sr-only">Lilac sky colours</span></button>
+            <button type="button" data-palette-set="sunset" aria-pressed="false" title="Sunset colours"><span class="swatch" aria-hidden="true"></span><span class="sr-only">Sunset colours</span></button>
+            <span class="toggle-sep" aria-hidden="true"></span>
+            <button type="button" class="mode-btn" aria-pressed="false" title="Dark mode"><svg class="i-moon" aria-hidden="true"><use href="#moon"/></svg><svg class="i-sun" aria-hidden="true"><use href="#sun"/></svg><span class="sr-only">Dark mode</span></button>
+          </div>
+        </li>
+        <li class="cta-li"><a class="cta" href="#contact">Get in touch</a></li>
+        <li><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu"><svg aria-hidden="true"><use href="#menu"/></svg><span class="sr-only">Menu</span></button></li>
+      </ul>
+      <div class="mobile-menu" id="mobile-menu">
+        <a href="#work">Work</a>
+        <a href="lab/index.html">Lab</a>
+        <a href="about.html">About</a>
+        <a href="cv.pdf" target="_blank" rel="noopener">CV</a>
+        <a href="#contact">Get in touch</a>
+      </div>
+    </nav>
+
+    <div class="hero-body">
+      <div class="hero-copy">
+        <p class="meta">Social media strategist and UX designer in Cape Town, where it’s <time id="ct-time">--:--</time>.</p>
+        <h1>Social media strategy, shaped by <mark>UX and psychology</mark><span class="star-stop">.</span></h1>
+        <p class="lead">I plan, make and measure social content for B2B brands in construction, engineering and recruitment, from the first strategy call to the final edit and the numbers that follow.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#work">See my work <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="text-link" href="cv.pdf" target="_blank" rel="noopener">or download my CV</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ Selected work ============
+       A reading line draws itself through the section as you scroll (home.js).
+       Projects 02, 03 and 04 have pictures that move with the scroll: the block marked
+       data-e gets a number, --e, that runs from 0 to 1 as it rises to the middle of the screen. -->
+  <section class="section" id="work">
+    <div class="wrap">
+      <header class="v2-head">
+        <span class="sec-no" aria-hidden="true">1<span class="star-stop">.</span></span>
+        <h2>Selected work</h2>
+        <p>Social strategy, video and UX projects. Each one shows what I did, why, and what happened next.</p>
+      </header>
+
+      <div class="work">
+        <a class="w w-feature" href="work/flooring.html">
+          <div class="w-media grainy" aria-hidden="true">
+            <div class="feat-reels">
+              <img src="assets/img/flooring-reel-1-poster.webp" alt="" loading="lazy">
+              <img src="assets/img/flooring-lvt-poster.webp" alt="" loading="lazy">
+              <img src="assets/img/flooring-reel-2-poster.webp" alt="" loading="lazy">
+            </div>
+          </div>
+          <div class="w-body">
+            <div class="w-meta"><span class="idx">01</span><span>Video · Social strategy · Web</span></div>
+            <h3>The flooring reel that hit half a million views</h3>
+            <p class="result">Turning a trade account nobody was watching into a feed people actually stop for, plus the website to go with it.</p>
+            <span class="more">Read the case study <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <!-- 02: "Untangling". Four screens start in a heap and sort themselves into a grid -->
+        <a class="w w-7" href="work/bcm-toolkit.html">
+          <div class="w-media pile" aria-hidden="true" data-e>
+            <img class="sheet s1" src="assets/img/bcm-home.webp" alt="" width="1800" height="960">
+            <img class="sheet s2" src="assets/img/bcm-main.webp" alt="" width="1800" height="960">
+            <img class="sheet s3" src="assets/img/bcm-login1.webp" alt="" width="1800" height="1146">
+            <img class="sheet s4" src="assets/img/bcm-profile.webp" alt="" width="1800" height="960">
+          </div>
+          <div class="w-body">
+            <div class="w-meta"><span class="idx">02</span><span>UX · SaaS redesign</span></div>
+            <h3>Untangling a data platform</h3>
+            <p class="result">A year-long UX refresh of a business continuity platform, from Figma mockups to the HTML/CSS build.</p>
+          </div>
+        </a>
+
+        <!-- 03: the follower count runs up with the scroll -->
+        <a class="w w-5 drop" href="work/ductwork.html">
+          <div class="w-media count" aria-hidden="true" data-e><div><b class="count-n" data-count="1232">1,232</b><span>new followers from one reel</span></div></div>
+          <div class="w-body">
+            <div class="w-meta"><span class="idx">03</span><span>Content strategy · Video</span></div>
+            <h3>Expert insight without the poaching risk</h3>
+            <p class="result">A series that gave a ductwork team a voice without putting them in the shop window, and a reel that reached 250,000+ accounts.</p>
+          </div>
+        </a>
+
+        <!-- 04: five findings are pinned to a wireframe of the page, one at a time -->
+        <a class="w w-5" href="work/website-audit.html">
+          <div class="w-media audit" id="audit-stage" aria-hidden="true" data-e data-steps="5">
+            <div class="wf-page mini">
+              <div class="wf-nav"><span class="wf-logo"></span><span class="wf-links"><i></i><i></i><i></i><i></i></span></div>
+              <div class="wf-block wf-hero f1"><div class="wf-line a"></div><div class="wf-line b"></div><span class="wf-missing">No button</span><span class="wf-pin">1</span></div>
+              <div class="wf-block wf-ghost f3">Stats and logos are on the About page<span class="wf-pin">3</span></div>
+              <div class="wf-block wf-text f2"><div class="wf-line w60"></div><div class="wf-line w90"></div><div class="wf-line w80"></div><span class="wf-pin">2</span></div>
+              <div class="wf-block wf-services f5"><div class="wf-grid"><i></i><i></i><i></i><i></i></div><span class="wf-pin">5</span></div>
+              <div class="wf-block wf-contact f4"><div><div class="wf-line w80"></div><div class="wf-line w60"></div></div><span class="wf-btn">Contact us</span><span class="wf-pin">4</span></div>
+            </div>
+            <ol class="finds">
+              <li>A hero that doesn’t say what they do</li>
+              <li>The clear description comes too late</li>
+              <li>Proof hidden on the About page</li>
+              <li>One generic call to action</li>
+              <li>No services page</li>
+            </ol>
+          </div>
+          <div class="w-body">
+            <div class="w-meta"><span class="idx">04</span><span>UX · Conversion audit</span></div>
+            <h3>How I audit a website</h3>
+            <p class="result">An anonymised audit of a contractor’s website: eight findings, a prioritised fix list and a clearer sitemap.</p>
+          </div>
+        </a>
+
+        <a class="w w-7 drop" href="work/capitalworx.html">
+          <div class="w-media" aria-hidden="true"><img src="assets/img/cw-main.webp" alt="" loading="lazy"></div>
+          <div class="w-body">
+            <div class="w-meta"><span class="idx">05</span><span>UX · Admin interface</span></div>
+            <h3>A cleaner admin for a lending platform</h3>
+            <p class="result">Refreshed colours, two new login pages and layout changes for a business lending platform’s admin site.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ What I do ============ -->
+  <section class="section alt" id="services">
+    <div class="wrap">
+      <header class="v2-head">
+        <span class="sec-no" aria-hidden="true">2<span class="star-stop">.</span></span>
+        <h2>What I do</h2>
+        <p>Most of my clients need more than one of these, so I’ve learnt to do all three.</p>
+      </header>
+      <div class="disciplines">
+        <article>
+          <h3>Content <span class="amp">&amp;</span> social strategy</h3>
+          <p>Quarterly content plans, full marketing strategies and the calendars that put them into action, presented to founders and directors.</p>
+          <p class="tools">LinkedIn, Instagram, TikTok, content calendars, copywriting</p>
+        </article>
+        <article>
+          <h3>Video <span class="amp">&amp;</span> design</h3>
+          <p>Short-form video edited for each platform, graphics briefed or designed myself, and newsletters and magazine features.</p>
+          <p class="tools">CapCut, Reels and TikTok, design briefs, newsletters</p>
+        </article>
+        <article>
+          <h3>UX <span class="amp">&amp;</span> websites</h3>
+          <p>Website audits, Wix and WordPress builds, SEO and AI search visibility, and AI chatbots, all built on a UX design background.</p>
+          <p class="tools">UX audits, Wix, WordPress, SEO and AEO, Figma</p>
+        </article>
+      </div>
+
+      <div class="process">
+        <p>Psychology taught me to start with people. Every project follows four steps.</p>
+        <ol>
+          <li><b>Research</b><span>Who’s scrolling and what they care about.</span></li>
+          <li><b>Strategy</b><span>Goals and formats, agreed up front.</span></li>
+          <li><b>Create</b><span>Copy, video and design that sound human.</span></li>
+          <li><b>Measure</b><span>Monthly reviews that shape the next plan.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Design Lab teaser ============
+       A picture of Groundwork, the lab's made-up product. Its chart and progress bar
+       fill in as it reaches the middle of the screen. -->
+  <section class="section" id="lab">
+    <div class="wrap lab">
+      <div>
+        <header class="v2-head">
+          <span class="sec-no" aria-hidden="true">3<span class="star-stop">.</span></span>
+          <h2>The Design Lab</h2>
+        </header>
+        <p>A ten-stop tour of a made-up SaaS product I designed and built. Every page is built around one UX principle and explains itself as you go.</p>
+        <div class="btn-row" style="margin:28px 0 0">
+          <a class="btn btn-primary" href="lab/index.html">Explore the lab <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <figure class="shot" data-e role="img" aria-label="The Groundwork dashboard: live projects, open snags, reports due, recently viewed work and a draft report to pick up.">
+        <div class="shot-in">
+          <div class="shot-win">
+            <div class="shot-side"><span class="shot-logo"><i></i>Groundwork</span><span class="shot-it cur">Dashboard</span><span class="shot-it">Projects</span><span class="shot-it">Reports</span><span class="shot-it">Schedule</span><span class="shot-it">People</span><span class="shot-it">Subcontractors</span></div>
+            <div class="shot-main">
+              <div class="shot-top"><b>Dashboard</b><span class="shot-search">Search projects, snags and reports</span><span class="shot-av">AK</span></div>
+              <div class="shot-body">
+                <div class="shot-kpis"><div><span>Live projects</span><b>18</b><small>Across 7 sectors</small></div><div><span>Open snags</span><b>12</b><small>5 due this week</small></div><div><span>Reports due</span><b>3</b><small>Next one on Friday</small></div></div>
+                <div class="shot-row">
+                  <div class="shot-chart"><i style="--h:35%;--i:0"></i><i style="--h:55%;--i:1"></i><i style="--h:45%;--i:2"></i><i style="--h:70%;--i:3"></i><i style="--h:50%;--i:4"></i><i style="--h:78%;--i:5"></i><i style="--h:64%;--i:6"></i><i style="--h:92%;--i:7"></i></div>
+                  <div class="shot-list"><b>Recently viewed</b><span><i></i><span>Riverside Clinic fit-out<small>Project · 10 minutes ago</small></span></span><span><i></i><span>Snag #214: cracked tile<small>Snag · 1 hour ago</small></span></span><span><i></i><span>Oakfield House, October report<small>Report · yesterday</small></span></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="shot-card"><small>Pick up where you left off</small><b>Draft: weekly progress report</b><span class="shot-track"><i></i></span><small>70% complete</small></div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ Footer / contact ============ -->
+<footer class="site-footer" id="contact">
+  <a class="peek" href="twinkle.html" aria-label="Meet Twinkle, the site mascot">
+    <svg viewBox="0 0 120 120" aria-hidden="true" data-twinkle>
+      <path d="M60 4 L66.5 44.3 L83.3 36.7 L75.7 53.5 L116 60 L75.7 66.5 L83.3 83.3 L66.5 75.7 L60 116 L53.5 75.7 L36.7 83.3 L44.3 66.5 L4 60 L44.3 53.5 L36.7 36.7 L53.5 44.3Z" fill="url(#tw-g)" stroke="url(#tw-g)" stroke-width="5" stroke-linejoin="round"/>
+      <ellipse cx="44.3" cy="64" rx="3.4" ry="2" fill="var(--tw-blush)" opacity=".55"/><ellipse cx="75.7" cy="64" rx="3.4" ry="2" fill="var(--tw-blush)" opacity=".55"/>
+      <g id="peek-pupils"><circle cx="52.2" cy="57" r="3.1" fill="var(--tw-face)"/><circle cx="67.8" cy="57" r="3.1" fill="var(--tw-face)"/></g>
+    </svg>
+  </a>
+  <div class="wrap">
+    <div class="split flip contact-split">
+      <div class="glow-panel">
+        <p class="label">Open to new roles, in Cape Town or remote</p>
+        <h2 class="talk">Let’s talk<span class="star-stop">.</span></h2>
+        <p class="lead">Hiring for social media, content or digital marketing? I’d love to hear about it.</p>
+        <div class="btn-row" style="margin:14px 0 0">
+          <a class="btn btn-light" href="mailto:leahhendricks99@gmail.com">Email me <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <dl class="contact-list">
+        <div><dt>Email</dt><dd><a href="mailto:leahhendricks99@gmail.com">leahhendricks99@gmail.com</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/leahhendricks" target="_blank" rel="noopener">linkedin.com/in/leahhendricks</a></dd></div>
+        <div><dt>CV</dt><dd><a href="cv.pdf" target="_blank" rel="noopener">Download (PDF)</a></dd></div>
+        <div><dt>Based in</dt><dd>Cape Town, South Africa</dd></div>
+      </dl>
+    </div>
+    <div class="foot-row">
+      <a class="logo" href="index.html" aria-label="Leah Hendricks, home">LH.</a>
+      <ul class="foot-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="lab/index.html">Design Lab</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="twinkle.html">Meet Twinkle</a></li>
+        <li><a href="cv.pdf" target="_blank" rel="noopener">CV</a></li>
+      </ul>
+      <span>© <span id="year">2026</span> Leah Hendricks. Designed and built by me.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js?v=4"></script>
+<script src="assets/js/season.js"></script>
+<script src="assets/js/home.js?v=4"></script>
 </body>
 </html>

@@ -257,6 +257,7 @@ ul.stars li::before { content: ""; position: absolute; left: 2px; top: .42em; wi
 .prose .results { grid-template-columns: repeat(2, 1fr); }
 .prose .results .result-tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .prose .result-tile b { font-size: 32px; }
+.prose .results .result-tile:last-child:nth-child(odd) { grid-column: 1 / -1; } /* three results: the last one runs the full width, not half */
 @media (max-width: 480px) { .prose .results { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .fig-pair { grid-template-columns: 1fr; } }
 
@@ -288,10 +289,18 @@ ul.stars li::before { content: ""; position: absolute; left: 2px; top: .42em; wi
 .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 @media (max-width: 900px) { .why-grid { grid-template-columns: 1fr; } }
 
-/* ---------- Motion ---------- */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-.reveal.in { opacity: 1; transform: none; }
-.no-js .reveal { opacity: 1; transform: none; }
+/* ---------- Motion ----------
+   Scroll-linked: site.js writes one number, --e, onto every [data-e] block. It is 0 when the
+   block arrives at the bottom edge of the screen and 1 when it reaches the middle. The styles
+   turn that number into the animation, so scrolling back up plays everything in reverse.
+   Without JavaScript --e stays at 1, and everything rests in its finished state. */
+[data-e] { --e: 1; }
+/* text arrives in reading order; --i is each element's place in the queue */
+.reveal {
+  --t: clamp(0, calc((var(--e, 1) - var(--i, 0) * .09) / .55), 1);
+  opacity: clamp(0, calc((var(--e, 1) - var(--i, 0) * .09) / .26), 1);
+  transform: translateY(calc((1 - var(--t)) * 26px));
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -302,18 +311,7 @@ ul.stars li::before { content: ""; position: absolute; left: 2px; top: .42em; wi
    Added 21 Nov 2026
    ========================================================== */
 
-/* ---------- Star cursor (mouse/trackpad only; touch devices unaffected) ---------- */
-@media (hover: hover) and (pointer: fine) {
-  html { cursor: url("../img/cursor-lilac-light.svg") 5 3, auto; }
-  :root :is(a, button, [role="button"], summary, label, .toggle button, .twinkle-stage) { cursor: url("../img/cursor-lilac-light-pointer.svg") 11 2, pointer; }
-  :root[data-palette="lilac"][data-mode="dark"] { cursor: url("../img/cursor-lilac-dark.svg") 5 3, auto; }
-  :root[data-palette="lilac"][data-mode="dark"] :is(a, button, [role="button"], summary, label, .toggle button, .twinkle-stage) { cursor: url("../img/cursor-lilac-dark-pointer.svg") 11 2, pointer; }
-  :root[data-palette="sunset"][data-mode="light"] { cursor: url("../img/cursor-sunset-light.svg") 5 3, auto; }
-  :root[data-palette="sunset"][data-mode="light"] :is(a, button, [role="button"], summary, label, .toggle button, .twinkle-stage) { cursor: url("../img/cursor-sunset-light-pointer.svg") 11 2, pointer; }
-  :root[data-palette="sunset"][data-mode="dark"] { cursor: url("../img/cursor-sunset-dark.svg") 5 3, auto; }
-  :root[data-palette="sunset"][data-mode="dark"] :is(a, button, [role="button"], summary, label, .toggle button, .twinkle-stage) { cursor: url("../img/cursor-sunset-dark-pointer.svg") 11 2, pointer; }
-  video { cursor: auto; }
-}
+/* The star cursor was removed on 30 Nov 2026: the pointer no longer changes. */
 
 /* ---------- What I do: hover effects ---------- */
 .service { position: relative; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, background .4s, border-color .4s; }
@@ -608,3 +606,146 @@ blockquote.pull { margin: 28px 0; padding: 4px 0 4px 22px; border-left: 3px soli
 .split-media.pad { display: grid; place-items: center; padding: 36px; }
 .split-media.pad .mock { width: 100%; }
 @media (max-width: 860px) { .split-media.type, .split-media.pad { min-height: 0; } }
+
+/* ==========================================================
+   Added 30 Nov 2026: site-wide tidy-up
+   Same colours, gradients, fonts and star as before, used more plainly:
+   hairlines instead of shadows, ink buttons, a fixed top bar that shows where
+   you are, and motion that follows the scroll.
+   ========================================================== */
+
+[id] { scroll-margin-top: calc(var(--bar-h) + 12px); }
+
+/* ---------- Top bar: fixed, with a star that rolls along as you read ---------- */
+nav.top { position: fixed; left: 0; right: 0; top: 0; z-index: 60; height: var(--bar-h); padding: 0 max(24px, calc((100% - 1180px) / 2 + 24px)); background: var(--bg); border-bottom: 1px solid transparent; transition: border-color .3s, background-color .4s; }
+nav.top.is-stuck { border-bottom-color: var(--rule); }
+nav.top .logo { font-size: 38px; padding-top: 5px; }
+.hero > .wrap { padding-top: var(--bar-h); z-index: 1; }
+.links a { transition: color .2s; }
+/* the page you are on gets the highlighter */
+.links a[aria-current="page"] { margin: 0 -9px; padding: 4px 9px; border-radius: 6px; color: var(--ink); background: var(--mark); }
+.mobile-menu a[aria-current="page"] { background: var(--mark); font-weight: 700; }
+/* the progress line and its star are added by site.js */
+.rail { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none; opacity: 0; transition: opacity .3s; }
+nav.top.is-stuck .rail { opacity: 1; }
+.rail i { position: absolute; inset: 0; background: var(--grad); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+.rail b { position: absolute; top: 50%; left: calc(12px + var(--p, 0) * (100% - 24px)); width: 22px; height: 22px; margin: -11px 0 0 -11px; background: var(--grad); -webkit-mask: var(--burst) center / contain no-repeat; mask: var(--burst) center / contain no-repeat; transform: rotate(calc(var(--p, 0) * 1080deg)); }
+/* which part of the page you are in (pages that mark their sections with data-chapter) */
+.where { margin: 5px auto 0 14px; font-size: 14px; color: var(--muted); white-space: nowrap; opacity: 0; transition: opacity .3s; }
+.where::before { content: "/"; margin-right: 12px; color: var(--rule-2); }
+nav.top.is-stuck .where.on { opacity: 1; }
+.where span { display: inline-block; animation: where-in .45s var(--ease-out); }
+@keyframes where-in { from { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 1000px) { .where { display: none; } }
+@media (max-width: 760px) { .mobile-menu { top: calc(var(--bar-h) + 8px); border-radius: 12px; border-color: var(--rule-2); box-shadow: none; } .mobile-menu a { border-radius: 8px; } .menu-btn { border-color: var(--rule-2); border-radius: 8px; } }
+@media (max-width: 600px) { nav.top { padding: 0 16px; } }
+
+/* ---------- Buttons: the lilac-to-blue gradient, softly rounded, with a slow sweep on hover ---------- */
+.btn { border-radius: 12px; transition: transform .2s, box-shadow .2s; }
+.btn:active { transform: scale(.97); }
+.btn-primary, .cta { box-shadow: none; background-size: 180% 100%; background-position: 0 0; transition: background-position .5s ease, transform .2s; }
+.btn-primary:hover, .cta:hover { background-position: 100% 0; transform: none; }
+.cta { border-radius: 10px; }
+.text-link { color: var(--ink); font-weight: 500; text-decoration: none; padding-bottom: 3px; background: var(--grad) no-repeat left bottom / 100% 1.5px; transition: background-size .3s; }
+.text-link:hover { background-size: 100% 3px; }
+
+/* ---------- Hero: a wash of sky colour along the top, with the faint grid over it ----------
+   The wash is a background layer that fades into the page colour; the grid is the
+   ::before from the top of this file (it only shows in dark mode, where --grid is set). */
+.hero { padding-bottom: 80px; }
+.hero, :root[data-mode="dark"] .hero {
+  background:
+    linear-gradient(transparent, var(--bg)) top / 100% min(100%, 640px) no-repeat,
+    linear-gradient(100deg, var(--g2), var(--g1)) top / 100% min(100%, 640px) no-repeat,
+    var(--bg); }
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--grain); opacity: var(--grain-op); mix-blend-mode: overlay; }
+
+/* the first lines of a page arrive in reading order, then the highlighter is drawn */
+.hero-body > * { animation: rise .9s var(--ease-out) both; }
+.hero-body > :nth-child(2) { animation-delay: .07s; }
+.hero-body > :nth-child(3) { animation-delay: .14s; }
+.hero-body > :nth-child(4) { animation-delay: .21s; }
+.hero-body > :nth-child(5) { animation-delay: .28s; }
+.hero-body > :nth-child(n+6) { animation-delay: .35s; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+.hero mark { background: var(--mark) no-repeat 0 50% / 100% 100%; animation: sweep .7s var(--ease-out) .6s both; }
+@keyframes sweep { from { background-size: 0% 100%; } }
+
+/* ---------- Labels: plain sentence case, no letter-spacing ---------- */
+.eyebrow { font-size: 14.5px; letter-spacing: 0; text-transform: none; margin-bottom: 14px; }
+.cs-meta dt, .next-cs small, .glow-panel .label, .card .tag { font-size: 13.5px; letter-spacing: 0; text-transform: none; }
+.glow-panel .label { color: #fff; opacity: .85; font-weight: 500; }
+
+/* ---------- Surfaces: hairlines instead of shadows, smaller corners ---------- */
+.service, .result-tile, .role-box, .next-cs, .quote, .story li, .mood, .verdict > div, .issue, .fixes > div, .sm-compare > div { border-radius: 10px; border-color: var(--rule); box-shadow: none; }
+.service:hover, .service:focus-within { box-shadow: none; }
+.sm-compare .after { border-color: var(--spark); box-shadow: none; }
+.stat-panel { border-radius: 12px; border-color: var(--rule); box-shadow: none; background: var(--grad-soft), var(--surface); }
+.mock { border-radius: 8px; border-color: var(--rule-2); box-shadow: none; }
+.site-duo .site-phone { box-shadow: none; }
+.cs-cover .ph, .cs-cover img { border-radius: 12px; box-shadow: none; }
+.portrait, .portrait.ph { border-radius: 12px; }
+.portrait.photo { box-shadow: none; }
+.chips li { border-radius: 6px; border-color: var(--rule); }
+.note-line { border-radius: 8px; border-color: var(--rule); }
+.phone video, .phone img { border-radius: 22px; box-shadow: none; }
+.to-top { border-radius: 8px; background: var(--ink); color: var(--bg); box-shadow: none; }
+.split { border-radius: 12px; border-color: var(--rule); box-shadow: none; }
+/* the gradient panel: the same dusk gradient, flat and grainy rather than glowing */
+.glow-panel { background: linear-gradient(160deg, var(--side-a), var(--side-b)); }
+.glow-panel::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--grain); opacity: var(--grain-op); mix-blend-mode: overlay; }
+.glow-panel > * { position: relative; z-index: 1; }
+
+/* ---------- Footer: the big rounded card (the page's own panel, not a band) ---------- */
+.site-footer .split { border-radius: 24px; border: 1px solid var(--line); box-shadow: var(--shadow-lg); }
+.site-footer .glow-panel { background: radial-gradient(circle at 80% 10%, color-mix(in srgb, var(--side-sun) 40%, transparent), transparent 42%), linear-gradient(160deg, var(--side-a), var(--side-b)); }
+.site-footer .glow-panel::after { display: none; }
+.site-footer .glow-panel .label { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--side-sun); opacity: 1; }
+
+/* the email address in the footer copies itself when clicked (site.js); a quiet "Copied" confirms it */
+.copied-note { margin-left: 10px; font-size: 13px; font-weight: 500; opacity: 0; transition: opacity .25s; }
+.is-copied + .copied-note { opacity: .85; }
+
+/* ---------- A picture of Groundwork, the made-up product from the Design Lab ----------
+   Drawn in HTML rather than saved as a screenshot, so it follows all four themes and stays
+   sharp. Every size is in em, and the em follows the picture's own width (1.96cqw), so the
+   whole thing scales like an image. Used on the home page and at the top of the lab. */
+.shot { container-type: inline-size; position: relative; margin: 0 0 9% 5%; }
+.shot-in { font: 500 10px/1.3 "Satoshi", system-ui, sans-serif; color: var(--body); }
+@supports (font-size: 1cqw) { .shot-in { font-size: 1.96cqw; } }
+.shot-win { display: grid; grid-template-columns: 11.6em minmax(0, 1fr); overflow: hidden; border: 1px solid var(--rule-2); border-radius: 1em; background: var(--surface); }
+.shot-side { display: flex; flex-direction: column; gap: .3em; padding: 1.4em 1em; border-right: 1px solid var(--rule); }
+.shot-logo { display: flex; align-items: center; gap: .6em; margin: 0 .5em 1em; font-size: 1.22em; font-weight: 700; color: var(--ink); }
+.shot-logo i { flex: none; width: 1.4em; height: 1.4em; border-radius: .42em; background: var(--grad); }
+.shot-it { padding: .58em .8em; border-radius: .6em; font-size: 1.04em; }
+.shot-it.cur { font-weight: 700; color: var(--ink); background: color-mix(in srgb, var(--spark) 18%, transparent); }
+.shot-main { min-width: 0; background: var(--surface-2); }
+.shot-top { display: flex; align-items: center; gap: 1.2em; padding: .9em 1.5em; border-bottom: 1px solid var(--rule); background: var(--surface); }
+.shot-top b { font-size: 1.12em; color: var(--ink); }
+.shot-search { flex: 1; max-width: 21em; margin-left: auto; padding: .55em 1em; overflow: hidden; border: 1px solid var(--rule); border-radius: .6em; background: var(--surface-2); font-size: .94em; color: var(--muted); white-space: nowrap; text-overflow: ellipsis; }
+.shot-av { display: grid; place-items: center; flex: none; width: 2.3em; height: 2.3em; border-radius: 50%; font-size: .88em; font-weight: 700; color: var(--bg); background: var(--ink); }
+.shot-body { padding: 1.5em; }
+.shot-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1em; }
+.shot-kpis > div, .shot-chart, .shot-list, .shot-card { border: 1px solid var(--rule); border-radius: .9em; background: var(--surface); }
+.shot-kpis > div { padding: 1em 1.2em; }
+.shot-kpis span, .shot-kpis small { display: block; overflow: hidden; font-size: .92em; color: var(--muted); white-space: nowrap; text-overflow: ellipsis; }
+.shot-kpis small { font-size: .82em; }
+.shot-kpis b { display: block; font-size: 2.5em; line-height: 1.15; letter-spacing: -.02em; color: var(--ink); }
+.shot-row { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 1em; margin-top: 1em; }
+.shot-chart { display: flex; align-items: flex-end; gap: .7em; height: 13.4em; padding: 1.2em; }
+.shot-chart i { flex: 1; height: var(--h); border-radius: .4em .4em .1em .1em; background: color-mix(in srgb, var(--spark) 30%, transparent); transform-origin: 50% 100%; animation: shot-bar .9s var(--ease-out) calc(.35s + var(--i, 0) * .05s) both; }
+.shot-chart i:last-child { background: var(--grad); }
+.shot-list { display: grid; align-content: start; gap: .85em; padding: 1.1em 1.2em; }
+.shot-list > b { font-size: 1.04em; color: var(--ink); }
+.shot-list > span { display: grid; grid-template-columns: 2.1em minmax(0, 1fr); gap: .8em; align-items: center; }
+.shot-list i { height: 2.1em; border-radius: .55em; background: color-mix(in srgb, var(--spark) 18%, transparent); }
+.shot-list span span { overflow: hidden; font-size: .93em; font-weight: 700; color: var(--ink); white-space: nowrap; text-overflow: ellipsis; }
+.shot-list small { display: block; overflow: hidden; font-size: .86em; font-weight: 500; color: var(--muted); text-overflow: ellipsis; }
+/* one card sits over the corner, for depth */
+.shot-card { position: absolute; left: -5.2%; bottom: -9.5%; width: 47%; padding: 1.25em 1.4em 1.3em; border-color: var(--rule-2); box-shadow: 0 1.8em 3.2em -1.6em rgba(20, 14, 50, .5); animation: rise .9s var(--ease-out) .55s both; }
+.shot-card small { display: block; font-size: .86em; color: var(--muted); }
+.shot-card b { display: block; margin: .25em 0 .8em; font-size: 1.12em; color: var(--ink); }
+.shot-track { display: block; height: .55em; margin-bottom: .55em; overflow: hidden; border-radius: 1em; background: var(--rule); }
+.shot-track i { display: block; width: 70%; height: 100%; border-radius: inherit; background: var(--grad); transform-origin: 0 50%; animation: shot-fill 1s var(--ease-out) .95s both; }
+@keyframes shot-bar { from { transform: scaleY(0); } }
+@keyframes shot-fill { from { transform: scaleX(0); } }

@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en-ZA" data-palette="lilac" data-mode="light" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>How I audit a website · Leah Hendricks</title>
+<meta name="description" content="An anonymised UX and conversion audit of a contractor’s website: what I check, what I found, and the prioritised fix list.">
+<script>(function(){var d=document.documentElement,p,m,o;try{o=localStorage.getItem('lh-theme');p=localStorage.getItem('lh-palette');m=localStorage.getItem('lh-mode');if(!p&&o)p=(o==='dusk'||o==='night')?'sunset':'lilac';if(!m&&o)m=o==='night'?'dark':'light'}catch(e){}if(p!=='lilac'&&p!=='sunset')p='lilac';if(m!=='light'&&m!=='dark')m=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';d.setAttribute('data-palette',p);d.setAttribute('data-mode',m)})()</script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=4">
+<link rel="stylesheet" href="../assets/css/base.css?v=4">
+</head>
+<body data-totop>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="spark" viewBox="0 0 120 120"><path fill="currentColor" stroke="currentColor" stroke-width="5" stroke-linejoin="round" d="M60 4 L66.5 44.3 L83.3 36.7 L75.7 53.5 L116 60 L75.7 66.5 L83.3 83.3 L66.5 75.7 L60 116 L53.5 75.7 L36.7 83.3 L44.3 66.5 L4 60 L44.3 53.5 L36.7 36.7 L53.5 44.3Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+  <symbol id="dusk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 18a5 5 0 0 0-10 0"/><path d="M12 9V7M4.2 10.2l1.4 1.4M1 18h2M21 18h2M18.4 11.6l1.4-1.4M3 22h18"/></g></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h10"/></symbol>
+</svg>
+
+<header class="hero site-header">
+  <div class="wrap">
+    <nav class="top" aria-label="Main">
+      <a class="logo" href="../index.html" aria-label="Leah Hendricks, home">LH.</a>
+      <ul class="links">
+        <li class="nav-page"><a href="../index.html#work" aria-current="page">Work</a></li>
+        <li class="nav-page"><a href="../lab/index.html">Lab</a></li>
+        <li class="nav-page"><a href="../about.html">About</a></li>
+        <li class="nav-page"><a href="../cv.pdf" target="_blank" rel="noopener">CV</a></li>
+        <li>
+          <div class="toggle" role="group" aria-label="Colour theme">
+            <button type="button" data-palette-set="lilac" aria-pressed="true" title="Lilac sky colours"><span class="swatch" aria-hidden="true"></span><span class="sr-only">Lilac sky colours</span></button>
+            <button type="button" data-palette-set="sunset" aria-pressed="false" title="Sunset colours"><span class="swatch" aria-hidden="true"></span><span class="sr-only">Sunset colours</span></button>
+            <span class="toggle-sep" aria-hidden="true"></span>
+            <button type="button" class="mode-btn" aria-pressed="false" title="Dark mode"><svg class="i-moon" aria-hidden="true"><use href="#moon"/></svg><svg class="i-sun" aria-hidden="true"><use href="#sun"/></svg><span class="sr-only">Dark mode</span></button>
+          </div>
+        </li>
+        <li class="cta-li"><a class="cta" href="#contact">Get in touch</a></li>
+        <li><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu"><svg aria-hidden="true"><use href="#menu"/></svg><span class="sr-only">Menu</span></button></li>
+      </ul>
+      <div class="mobile-menu" id="mobile-menu">
+        <a href="../index.html#work">Work</a>
+        <a href="../lab/index.html">Lab</a>
+        <a href="../about.html">About</a>
+        <a href="../cv.pdf" target="_blank" rel="noopener">CV</a>
+        <a href="#contact">Get in touch</a>
+      </div>
+    </nav>
+
+    <div class="hero-body">
+      <a class="crumb" href="../index.html#work">← All work</a>
+      <p class="eyebrow">Case study · Website audit</p>
+      <h1>How I audit a <mark>website</mark><svg class="spark" aria-hidden="true"><use href="#spark"/></svg></h1>
+      <p class="lead">One of the 11+ UX and conversion audits I’ve written, for a building services contractor in London. The site looked professional, but it read like a brochure rather than something that helps buyers decide.</p>
+      <dl class="cs-meta">
+        <div><dt>Client</dt><dd>Building services contractor, London (anonymised)</dd></div>
+        <div><dt>My role</dt><dd>Audit and report</dd></div>
+        <div><dt>Date</dt><dd>Feb 2026</dd></div>
+        <div><dt>Output</dt><dd>14-page audit report</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section tight">
+    <div class="wrap">
+      <div class="wf-layout reveal">
+        <figure class="mock" style="margin:0">
+          <div class="bar"><em>client website / home</em></div>
+          <div class="wf-page" aria-label="A wireframe of the client’s homepage with five numbered problem areas" role="img">
+            <div class="wf-nav"><span class="wf-logo"></span><span class="wf-links"><i></i><i></i><i></i><i></i></span></div>
+            <div class="wf-block wf-hero">
+              <div class="wf-line a"></div><div class="wf-line b"></div>
+              <span class="wf-missing">No button</span>
+              <span class="wf-pin" style="top:10px;left:10px">1</span>
+            </div>
+            <div class="wf-block wf-ghost">Stats and client logos only appear on the About page
+              <span class="wf-pin" style="top:-12px;right:10px">3</span>
+            </div>
+            <div class="wf-block wf-text">
+              <div class="wf-line w60"></div><div class="wf-line w90"></div><div class="wf-line w80"></div>
+              <span class="wf-pin" style="top:-12px;right:10px">2</span>
+            </div>
+            <div class="wf-block">
+              <div class="wf-filters"><span>Electrical</span><span>Mechanical</span><span>Fire &amp; Security</span><span>Fit-out</span></div>
+              <div class="wf-grid"><i></i><i></i><i></i><i></i></div>
+              <span class="wf-pin" style="top:-6px;right:10px">5</span>
+            </div>
+            <div class="wf-block wf-contact">
+              <div><div class="wf-line w80"></div><div class="wf-line w60"></div></div>
+              <span class="wf-btn">Contact us</span>
+              <span class="wf-pin" style="top:-12px;right:10px">4</span>
+            </div>
+          </div>
+        </figure>
+        <div>
+          <ol class="wf-key">
+            <li><div><strong>A hero that doesn’t say what they do</strong><span>A values-led headline and no button.</span></div></li>
+            <li><div><strong>The clear description comes too late</strong><span>It only appears after you scroll.</span></div></li>
+            <li><div><strong>Proof hidden on the About page</strong><span>Strong stats and big-name clients, nowhere near the homepage.</span></div></li>
+            <li><div><strong>One generic call to action</strong><span>“Contact us”, at the bottom of the page.</span></div></li>
+            <li><div><strong>No services page</strong><span>Services only show up as project filters.</span></div></li>
+          </ol>
+          <p class="note-line" style="margin-top:24px"><svg aria-hidden="true"><use href="#spark"/></svg><span>The client is anonymised and their website isn’t shown. I redrew the homepage as a wireframe from my audit, without names, logos, copy or figures.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap narrow prose">
+      <h2>The brief</h2>
+      <p>The client is a specialist building services contractor working on commercial projects across London. I audited their website to see how well it explains the business, builds trust and turns visitors into enquiries.</p>
+
+      <h2>How I audit</h2>
+      <p>I review a site through the eyes of the people it needs to win over, in this case commercial construction buyers. I look at:</p>
+      <ul class="stars">
+        <li><strong>Messaging.</strong> Can a new visitor tell what the company does, and who for, within a few seconds?</li>
+        <li><strong>Trust.</strong> Is the proof (stats, clients, projects) there, and does it show up early enough?</li>
+        <li><strong>Conversion.</strong> Is there a clear, intent-led next step for someone who’s ready to talk?</li>
+        <li><strong>Structure and accessibility.</strong> Can people find what they need, and is everything easy to read?</li>
+      </ul>
+      <p>I only report what’s actually on the site, and each finding gets a priority, a location, the reason it matters and what it means for the visitor.</p>
+
+      <h2>The verdict</h2>
+      <p>The site felt professional and established, but it worked like a brand brochure, not a tool to help buyers make a decision.</p>
+      <div class="verdict">
+        <div class="good">
+          <h3>What’s working</h3>
+          <ul>
+            <li>Consistent branding</li>
+            <li>A clean, modern layout</li>
+            <li>High-quality project photography</li>
+            <li>Clear top navigation</li>
+            <li>Impressive client logos</li>
+            <li>A strong set of business stats</li>
+            <li>A simple contact form</li>
+          </ul>
+        </div>
+        <div class="bad">
+          <h3>What’s holding it back</h3>
+          <ul>
+            <li>The hero doesn’t say what they do</li>
+            <li>No call to action in the hero</li>
+            <li>Proof is buried on the About page</li>
+            <li>Services aren’t explained</li>
+            <li>Projects are thumbnails with no story</li>
+            <li>No journey for ready-to-buy visitors</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>The issue log</h2>
+      <p>Eight findings, ordered by priority.</p>
+      <ol class="issues">
+        <li class="issue reveal">
+          <div class="top"><span class="num">01</span><span class="pri high">High</span><span class="cat">Above-the-fold messaging</span></div>
+          <h3>The hero doesn’t say what the company does</h3>
+          <dl>
+            <dt>Where</dt><dd>Homepage hero</dd>
+            <dt>Why it matters</dt><dd>The headline is a values-led line about relationships and future buildings. It doesn’t say what services they offer, who they work for or what kind of contractor they are, and there’s no button in the hero. Visitors should understand what a company does, and whether it’s relevant to their project, within about five seconds.</dd>
+            <dt>User impact</dt><dd>Slower understanding, a higher chance of bouncing and fewer enquiries.</dd>
+          </dl>
+        </li>
+        <li class="issue reveal">
+          <div class="top"><span class="num">02</span><span class="pri high">High</span><span class="cat">Value proposition</span></div>
+          <h3>The clearest description sits below the fold</h3>
+          <dl>
+            <dt>Where</dt><dd>Homepage, the section under the hero</dd>
+            <dt>Why it matters</dt><dd>The line that does explain the business (“MEP specialist contractor”) only appears once you scroll, and it still doesn’t say which services that covers.</dd>
+            <dt>User impact</dt><dd>Visitors have to scroll before they understand the core services.</dd>
+          </dl>
+        </li>
+        <li class="issue reveal">
+          <div class="top"><span class="num">03</span><span class="pri high">High</span><span class="cat">Trust and credibility</span></div>
+          <h3>The best proof is hidden on the About page</h3>
+          <dl>
+            <dt>Where</dt><dd>About page</dd>
+            <dt>Why it matters</dt><dd>The site has strong proof: four solid stats (years trading, live project value, live projects and team size) and household-name clients in healthcare, education and finance. None of it appears on the homepage, where first impressions and trust decisions happen.</dd>
+            <dt>User impact</dt><dd>A missed chance to reassure new visitors early.</dd>
+          </dl>
+        </li>
+        <li class="issue reveal">
+          <div class="top"><span class="num">04</span><span class="pri high">High</span><span class="cat">Conversion path</span></div>
+          <h3>There’s no clear next step for serious buyers</h3>
+          <dl>
+            <dt>Where</dt><dd>Site-wide</dd>
+            <dt>Why it matters</dt><dd>The only real call to action is “Contact us”. There’s no button that stays visible as you scroll, and nothing written for buyers who are ready to talk, like “Discuss your project”.</dd>
+            <dt>User impact</dt><dd>High-intent visitors aren’t guided towards getting in touch.</dd>
+          </dl>
+        </li>
+        <li class="issue reveal">
+          <div class="top"><span class="num">05</span><span class="pri high">High</span><span class="cat">Information architecture</span></div>
+          <h3>There’s no services page</h3>
+          <dl>
+            <dt>Where</dt><dd>Main navigation</dd>
+            <dt>Why it matters</dt><dd>Visitors have to piece the services together from the filters on the projects page and one short paragraph on the homepage. People expect services to be clearly grouped.</dd>
+            <dt>User impact</dt><dd>Less clarity and more mental effort for the visitor.</dd>
+          </dl>
+        </li>
+        <li class="issue reveal">
+          <div class="top"><span class="num">06</span><span class="pri med">Medium</span><span class="cat">Readability</span></div>
+          <h3>The values section is text-heavy</h3>
+          <dl>
+            <dt>Where</dt><dd>About page</dd>
+            <dt>Why it matters</dt><dd>The values diagram is visually strong, but the paragraphs underneath are dense, hard to skim and not focused on outcomes.</dd>
+            <dt>User impact</dt><dd>Most visitors will skim past it. Short, benefit-led blocks would work harder.</dd>
+          </dl>
+        </li>
+        <li class="issue reveal">
+          <div class="top"><span class="num">07</span><span class="pri med">Medium</span><span class="cat">Social proof</span></div>
+          <h3>The client logos have no context</h3>
+          <dl>
+            <dt>Where</dt><dd>Clients page</dd>
+            <dt>Why it matters</dt><dd>The logo grid is impressive, but there’s nothing about the type of project, the sector or how long each relationship has lasted. Context is what turns a logo into proof.</dd>
+            <dt>User impact</dt><dd>The logos look good but don’t persuade as much as they could.</dd>
+          </dl>
+        </li>
+        <li class="issue reveal">
+          <div class="top"><span class="num">08</span><span class="pri low">Low</span><span class="cat">Accessibility and polish</span></div>
+          <h3>Small fixes across the site</h3>
+          <dl>
+            <dt>Where</dt><dd>Site-wide</dd>
+            <dt>Why it matters</dt><dd>Body text could be slightly larger, the culture section could be easier to skim, image alt text needs to be clearer, and the client logos could be repeated in the footer.</dd>
+            <dt>User impact</dt><dd>Small gains in accessibility and trust.</dd>
+          </dl>
+        </li>
+      </ol>
+
+      <h2>The fix list</h2>
+      <div class="fixes">
+        <div>
+          <h3>Quick wins</h3>
+          <small>High impact, low effort</small>
+          <ol>
+            <li>Rewrite the hero to say they’re a building services contractor working across London’s commercial sectors.</li>
+            <li>Add a clear button in the hero, like “Discuss your project”.</li>
+            <li>Add a trust strip under the hero with the key stats and client logos.</li>
+            <li>List the four services on the homepage.</li>
+            <li>Add reassurance under the contact form, like a response time and a privacy note.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Medium effort</h3>
+          <small>More work, no rebuild</small>
+          <ol>
+            <li>Create a dedicated services page.</li>
+            <li>Bring the client logos onto the homepage.</li>
+            <li>Add an intent-led call to action across the site, in the header or as a sticky button.</li>
+            <li>Add a short “How we work” section.</li>
+          </ol>
+        </div>
+      </div>
+
+      <h2>A clearer structure</h2>
+      <p>I finished with a suggested sitemap, built around what a buyer needs to know, in the order they need it.</p>
+      <div class="sm-compare">
+        <div>
+          <h3>Before</h3>
+          <ul class="sm-list">
+            <li><b>Who we are</b></li>
+            <li><b>Our clients</b></li>
+            <li><b>Our work</b></li>
+            <li><b>Get in touch</b></li>
+          </ul>
+        </div>
+        <div class="after">
+          <h3>Suggested</h3>
+          <ul class="sm-list">
+            <li><b>Home</b><small>positioning, services, stats, projects, CTA</small></li>
+            <li class="new"><b>Services</b><small>one section per service, plus the process</small></li>
+            <li class="new"><b>Sectors</b></li>
+            <li><b>Projects</b></li>
+            <li><b>About</b><small>values, culture, leadership</small></li>
+            <li><b>Clients</b><small>logos with context</small></li>
+            <li><b>Contact</b></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="takeaway">
+    <div class="wrap">
+      <div class="split learnt">
+        <div class="split-media type"><div><b>8</b><span>findings, turned into a prioritised fix list and a clearer sitemap</span></div></div>
+        <div class="glow-panel">
+          <p class="label" id="takeaway">The takeaway</p>
+          <h2>From brochure to a website that brings in work<span class="star-stop">.</span></h2>
+          <p class="lead">The site was professional, clean and trustworthy, but it under-communicated, under-used its proof and under-converted. With clearer messaging and stronger reasons to get in touch, it could move from a brochure to a website that actually brings in work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" style="padding-top:8px">
+    <div class="wrap narrow">
+      <a class="next-cs" href="flooring.html"><span><small>Next</small><strong>The flooring reel that hit half a million views</strong></span><span class="arrow" aria-hidden="true" style="font-size:28px">→</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="split flip contact-split">
+      <div class="glow-panel">
+        <p class="label">Open to new roles, in Cape Town or remote</p>
+        <h2 class="talk">Let’s talk<span class="star-stop">.</span></h2>
+        <p class="lead">Hiring for social media, content or digital marketing? I’d love to hear about it.</p>
+        <div class="btn-row" style="margin:14px 0 0">
+          <a class="btn btn-light" href="mailto:leahhendricks99@gmail.com">Email me <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <dl class="contact-list">
+        <div><dt>Email</dt><dd><a href="mailto:leahhendricks99@gmail.com">leahhendricks99@gmail.com</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/leahhendricks" target="_blank" rel="noopener">linkedin.com/in/leahhendricks</a></dd></div>
+        <div><dt>CV</dt><dd><a href="../cv.pdf" target="_blank" rel="noopener">Download (PDF)</a></dd></div>
+        <div><dt>Based in</dt><dd>Cape Town, South Africa</dd></div>
+      </dl>
+    </div>
+    <div class="foot-row">
+      <a class="logo" href="../index.html" aria-label="Leah Hendricks, home">LH.</a>
+      <ul class="foot-links">
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../lab/index.html">Design Lab</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../twinkle.html">Meet Twinkle</a></li>
+        <li><a href="../cv.pdf" target="_blank" rel="noopener">CV</a></li>
+      </ul>
+      <span>© <span id="year">2026</span> Leah Hendricks. Designed and built by me.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js?v=4"></script>
+</body>
+</html>
