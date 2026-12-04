@@ -25,6 +25,7 @@
 .home .hero-body { padding-top: 44px; }
 .home .meta { font-size: 15px; color: var(--muted); margin: 0 0 18px; }
 .home .meta time { font-variant-numeric: tabular-nums; color: var(--body); font-weight: 500; }
+.home .meta .name { color: var(--body); font-weight: 500; }
 .home h1 { max-width: 760px; }
 .home h1 .star-stop { margin-left: .03em; }
 .home .hero .btn-row { margin-bottom: 8px; }
